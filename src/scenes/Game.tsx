@@ -220,7 +220,6 @@ export class Game extends Phaser.Scene {
     };
     this.winSnapshot = win;
 
-    this.cameras.main.flash(180, 114, 255, 194);
     this.winTimer?.remove(false);
     this.winTimer = this.time.delayedCall(480, () => {
       this.winTimer = null;
