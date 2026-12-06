@@ -1,2 +1,3 @@
-export * from './Player';
-export * from './Star';
+export * from './LaserBeam';
+export * from './MirrorPiece';
+export * from './PuzzleBoard';

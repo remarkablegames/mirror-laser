@@ -1,11 +1,11 @@
 {
   "name": "Mirror Laser",
   "short_name": "Mirror Laser",
-  "description": "💡 Mirror Laser is a puzzle game where you guide the laser to its target by rotating mirrors.",
+  "description": "💡 Mirror Laser is a neon puzzle game. Rotate mirrors and splitters to route a laser into every core on the board.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#04070f",
+  "theme_color": "#04070f",
   "orientation": "landscape",
   "icons": [
     {
