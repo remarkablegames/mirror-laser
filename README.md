@@ -7,7 +7,7 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/mirror-laser)](https://github.com/remarkablegames/mirror-laser/releases)
 [![build](https://github.com/remarkablegames/mirror-laser/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/mirror-laser/actions/workflows/build.yml)
 
-💡 **Mirror Laser** is a neon puzzle game. Rotate mirrors and splitters to route a laser into every core on the board.
+💡 **Mirror Laser** is a grid-based puzzle game where you rotate mirrors and splitters to guide a laser beam into every target on the board.
 
 Play in your browser:
 
