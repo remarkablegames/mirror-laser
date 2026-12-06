@@ -4,5 +4,5 @@ export const SCENE = {
 } as const;
 
 export const STORAGE = {
-  PROGRESS: 'org.remarkablegames.mirror-laser:progress:v1',
+  PROGRESS: 'org.remarkablegames.mirror-laser',
 } as const;
