@@ -1,7 +1,7 @@
 {
-  "name": "Phaser Template",
-  "short_name": "Phaser Template",
-  "description": "Phaser Template",
+  "name": "Mirror Laser",
+  "short_name": "Mirror Laser",
+  "description": "💡 Mirror Laser is a puzzle game where you guide the laser to its target by rotating mirrors.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
