@@ -1,16 +1,7 @@
 import Phaser from 'phaser';
 
 import { KEY } from '../constants';
-
-function parseLevelFromUrl(search = window.location.search): number | null {
-  const params = new URLSearchParams(search);
-  const raw = params.get('level');
-  if (raw === null || raw === '') {
-    return null;
-  }
-  const level = Number.parseInt(raw, 10);
-  return Number.isInteger(level) && String(level) === raw ? level : null;
-}
+import { parseLevelFromUrl } from '../utils';
 
 export class Boot extends Phaser.Scene {
   constructor() {
@@ -18,7 +9,6 @@ export class Boot extends Phaser.Scene {
   }
 
   create() {
-    const level = parseLevelFromUrl();
-    this.scene.start(KEY.SCENE.GAME, { level });
+    this.scene.start(KEY.SCENE.GAME, { level: parseLevelFromUrl() });
   }
 }

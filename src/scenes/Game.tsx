@@ -15,10 +15,6 @@ import { type BoardState, PuzzleBoard } from '../gameobjects';
 
 type OverlayKind = 'none' | 'levels' | 'win';
 
-function clampLevelIndex(index: number): number {
-  return Math.min(Math.max(index, 0), LEVELS.length - 1);
-}
-
 export class Game extends Phaser.Scene {
   private progress!: Progress;
   private ui!: GameUiApi;
@@ -37,13 +33,9 @@ export class Game extends Phaser.Scene {
     super(KEY.SCENE.GAME);
   }
 
-  create(data?: { level?: number }) {
+  create({ level = 0 }) {
     this.progress = loadProgress();
-    const requestedIndex =
-      data?.level !== undefined ? data.level - 1 : undefined;
-    this.levelIndex = clampLevelIndex(
-      requestedIndex ?? this.progress.currentLevel,
-    );
+    this.levelIndex = LEVELS[level] ? level : this.progress.currentLevel;
 
     const startingLevel = LEVELS[this.levelIndex];
     this.best = this.progress.bestMoves[startingLevel.id] ?? null;
@@ -134,36 +126,21 @@ export class Game extends Phaser.Scene {
   }
 
   private bindKeyboard(): void {
-    const keyboard = this.input.keyboard;
-    if (!keyboard) {
-      return;
-    }
-
-    keyboard.on('keydown-R', this.handleReset);
-    keyboard.on('keydown-L', this.handleLevelsKey);
-    keyboard.on('keydown-N', this.handleNextKey);
-    keyboard.on('keydown-ESC', this.handleEscape);
-
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      keyboard.off('keydown-R', this.handleReset);
-      keyboard.off('keydown-L', this.handleLevelsKey);
-      keyboard.off('keydown-N', this.handleNextKey);
-      keyboard.off('keydown-ESC', this.handleEscape);
-      this.winTimer?.remove(false);
-      this.winTimer = null;
-    });
+    this.input.keyboard?.on('keydown-R', this.handleReset);
+    this.input.keyboard?.on('keydown-L', this.handleLevelsKey);
+    this.input.keyboard?.on('keydown-N', this.handleNextKey);
+    this.input.keyboard?.on('keydown-ESC', this.handleEscape);
   }
 
-  private loadLevel(index: number): void {
-    const safeIndex = clampLevelIndex(index);
-    const level = LEVELS[safeIndex];
+  private loadLevel(levelIndex: number): void {
+    const level = LEVELS[levelIndex];
 
     this.winTimer?.remove(false);
     this.winTimer = null;
     this.board?.destroy(true);
     this.board = null;
 
-    this.levelIndex = safeIndex;
+    this.levelIndex = levelIndex;
     this.moves = 0;
     this.best = this.progress.bestMoves[level.id] ?? null;
     this.hitTargets = 0;
@@ -172,7 +149,7 @@ export class Game extends Phaser.Scene {
     this.overlay = 'none';
     this.winSnapshot = null;
 
-    this.progress.currentLevel = safeIndex;
+    this.progress.currentLevel = levelIndex;
     saveProgress(this.progress);
 
     this.ui.hideOverlay();
@@ -305,15 +282,16 @@ export class Game extends Phaser.Scene {
     this.board?.setInteractiveEnabled(true);
   };
 
-  private handleSelectLevel = (index: number): void => {
-    if (index < 0 || index >= LEVELS.length) {
-      return;
-    }
-    if (index > this.progress.unlockedLevel) {
+  private handleSelectLevel = (levelIndex: number): void => {
+    if (levelIndex < 0 || levelIndex >= LEVELS.length) {
       return;
     }
 
-    this.loadLevel(index);
+    if (levelIndex > this.progress.unlockedLevel) {
+      return;
+    }
+
+    this.loadLevel(levelIndex);
   };
 
   private handleNext = (): void => {
