@@ -11,14 +11,13 @@ import {
 import {
   COLORS,
   DEPTH,
-  FONT_FAMILY,
+  FONT_MONO,
+  FONT_PRIMARY,
   GAME_HEIGHT,
   GAME_WIDTH,
   TEXT_COLORS,
   UI,
 } from '../constants';
-
-const MONO_FONT = '"Courier New", Courier, monospace';
 
 export interface HudState {
   levelIndex: number;
@@ -258,7 +257,7 @@ function UiButton({
         originY={0.5}
         text={label}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize,
           fontStyle: 'bold',
           color: palette.text,
@@ -298,7 +297,7 @@ function Hud({
         y={17}
         text="MIRROR LASER"
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 27,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
@@ -317,7 +316,7 @@ function Hud({
         y={54}
         text={levelText}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 11,
           color: TEXT_COLORS.ACCENT,
         }}
@@ -327,7 +326,7 @@ function Hud({
         y={53}
         text={`·  ${hud.levelName.toUpperCase()}`}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 13,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
@@ -342,7 +341,7 @@ function Hud({
           hud.totalTargets,
         )}    MOVES ${moveText}    BEST ${bestText}`}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 11,
           color: TEXT_COLORS.MUTED,
         }}
@@ -368,7 +367,7 @@ function Hud({
         y={UI.FOOTER_Y}
         text={hud.hint}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 13,
           color: TEXT_COLORS.MUTED,
         }}
@@ -380,7 +379,7 @@ function Hud({
         originY={0}
         text="R  RESET     L  LEVELS"
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
@@ -494,7 +493,7 @@ function LevelCard({
         originY={0.5}
         text={String(index + 1).padStart(2, '0')}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 20,
           fontStyle: 'bold',
           color: unlocked ? TEXT_COLORS.ACCENT : TEXT_COLORS.MUTED,
@@ -507,7 +506,7 @@ function LevelCard({
         originY={0.5}
         text={name.toUpperCase()}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 13,
           fontStyle: 'bold',
           color: nameColor,
@@ -526,7 +525,7 @@ function LevelCard({
             : 'LOCKED'
         }
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 9,
           color:
             unlocked && best !== null ? TEXT_COLORS.SUCCESS : TEXT_COLORS.MUTED,
@@ -540,7 +539,7 @@ function LevelCard({
         text="CURRENT"
         visible={current}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 8,
           fontStyle: 'bold',
           color: TEXT_COLORS.ACCENT,
@@ -590,7 +589,7 @@ function LevelsPanel({
         originY={0.5}
         text="SELECT LEVEL"
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 28,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
@@ -611,7 +610,7 @@ function LevelsPanel({
         originY={0.5}
         text="CHOOSE A ROUTE"
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
@@ -649,7 +648,7 @@ function LevelsPanel({
         originY={0.5}
         text="SOLVE LEVELS TO UNLOCK MORE ROUTES"
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
@@ -699,7 +698,7 @@ function WinPanel({
         originY={0.5}
         text={title}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: win.isFinal ? 26 : 31,
           fontStyle: 'bold',
           color: TEXT_COLORS.SUCCESS,
@@ -720,7 +719,7 @@ function WinPanel({
         originY={0.5}
         text={win.isFinal ? 'ALL CORES CHARGED' : 'BEAM LOCKED · CORE CHARGED'}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
@@ -732,7 +731,7 @@ function WinPanel({
         originY={0.5}
         text={String(win.moves)}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 44,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
@@ -745,7 +744,7 @@ function WinPanel({
         originY={0.5}
         text="MOVES"
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
@@ -757,7 +756,7 @@ function WinPanel({
         originY={0.5}
         text={formatNumber(win.best)}
         style={{
-          fontFamily: FONT_FAMILY,
+          fontFamily: FONT_PRIMARY,
           fontSize: 44,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
@@ -770,7 +769,7 @@ function WinPanel({
         originY={0.5}
         text="BEST"
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
@@ -782,7 +781,7 @@ function WinPanel({
         originY={0.5}
         text={win.isNewBest ? 'NEW BEST ROUTE' : 'ROUTE COMPLETE'}
         style={{
-          fontFamily: MONO_FONT,
+          fontFamily: FONT_MONO,
           fontSize: 10,
           fontStyle: 'bold',
           color: win.isNewBest ? TEXT_COLORS.GOLD : TEXT_COLORS.SUCCESS,
