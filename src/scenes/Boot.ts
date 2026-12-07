@@ -9,10 +9,13 @@ export class Boot extends Phaser.Scene {
   }
 
   preload() {
-    this.load.audio(KEY.AUDIO.MUSIC, [
-      `music/${KEY.AUDIO.MUSIC}.ogg`,
-      `music/${KEY.AUDIO.MUSIC}.mp3`,
-    ]);
+    Object.entries(KEY.AUDIO).forEach(([key, value]) => {
+      const directory = key === 'MUSIC' ? 'music' : 'sounds';
+      this.load.audio(value, [
+        `${directory}/${value}.ogg`,
+        `${directory}/${value}.mp3`,
+      ]);
+    });
   }
 
   create() {
