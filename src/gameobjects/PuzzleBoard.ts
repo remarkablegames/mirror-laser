@@ -347,10 +347,10 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     this.drawWalls(walls);
     this.add(walls);
 
-    this.add(this.beam);
     this.add(this.createEmitter());
     this.createTargets();
     this.createPieces();
+    this.add(this.beam);
   }
 
   private drawCornerBrackets(
