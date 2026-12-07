@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 
-import { COLORS } from '../constants';
+import { COLORS, KEY } from '../constants';
 import type { LevelPiece, MirrorOrientation } from '../types';
+import { playHoverSound, playSound } from '../utils';
 
 type PieceClickHandler = (piece: LevelPiece) => void;
 
@@ -75,12 +76,14 @@ export class MirrorPiece extends Phaser.GameObjects.Container {
       hitZone.setInteractive({ useHandCursor: true });
       hitZone.on('pointerover', () => {
         this.setHovered(true);
+        playHoverSound(this.scene, KEY.AUDIO.MIRROR_HOVER);
       });
       hitZone.on('pointerout', () => {
         this.setHovered(false);
       });
       hitZone.on('pointerdown', () => {
         if (this.interactiveEnabled) {
+          playSound(this.scene, KEY.AUDIO.MIRROR_ROTATE);
           onClick(this.piece);
         }
       });

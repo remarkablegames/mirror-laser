@@ -20,7 +20,7 @@ import {
 } from '../constants';
 import { type BoardState, PuzzleBoard } from '../gameobjects';
 import type { Progress } from '../types';
-import { loadProgress, saveProgress } from '../utils';
+import { loadProgress, playSound, saveProgress } from '../utils';
 
 type OverlayKind = 'none' | 'levels' | 'win';
 
@@ -186,6 +186,7 @@ export class Game extends Phaser.Scene {
 
     this.solved = true;
     this.overlay = 'win';
+    playSound(this, KEY.AUDIO.WIN);
 
     const isNewBest = this.best === null || moves < this.best;
     if (isNewBest) {

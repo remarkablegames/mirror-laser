@@ -15,9 +15,11 @@ import {
   FONT_PRIMARY,
   GAME_HEIGHT,
   GAME_WIDTH,
+  KEY,
   TEXT_COLORS,
   UI,
 } from '../constants';
+import { playHoverSound, playSound } from '../utils';
 
 export interface HudState {
   levelIndex: number;
@@ -241,12 +243,18 @@ function UiButton({
         onPointerOver={() => {
           hovered.current = true;
           paint(palette.hoverFill, palette.hoverStroke);
+          if (box.current) {
+            playHoverSound(box.current.scene, KEY.AUDIO.BUTTON_HOVER);
+          }
         }}
         onPointerOut={() => {
           hovered.current = false;
           paint(palette.fill, palette.stroke);
         }}
         onPointerDown={() => {
+          if (box.current) {
+            playSound(box.current.scene, KEY.AUDIO.BUTTON_CLICK);
+          }
           onClick();
         }}
       />
@@ -458,6 +466,9 @@ function LevelCard({
             ? () => {
                 hovered.current = true;
                 paintHover();
+                if (box.current) {
+                  playHoverSound(box.current.scene, KEY.AUDIO.BUTTON_HOVER);
+                }
               }
             : undefined
         }
@@ -472,6 +483,9 @@ function LevelCard({
         onPointerDown={
           unlocked
             ? () => {
+                if (box.current) {
+                  playSound(box.current.scene, KEY.AUDIO.BUTTON_CLICK);
+                }
                 onSelect(index);
               }
             : undefined

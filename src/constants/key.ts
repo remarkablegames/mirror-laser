@@ -1,5 +1,10 @@
 export const AUDIO = {
+  BUTTON_CLICK: 'button_click',
+  BUTTON_HOVER: 'button_hover',
+  MIRROR_HOVER: 'mirror_hover',
+  MIRROR_ROTATE: 'mirror_rotate',
   MUSIC: 'galactic_odyssey',
+  WIN: 'win',
 } as const;
 
 export const SCENE = {
