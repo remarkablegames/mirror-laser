@@ -115,7 +115,3 @@ Checks the TypeScript types without emitting files.
 Builds the game and compresses the contents into a ZIP archive in the `dist` folder.
 
 Your game can be uploaded to your server, [itch.io](https://itch.io/), etc.
-
-## License
-
-[MIT](LICENSE)
