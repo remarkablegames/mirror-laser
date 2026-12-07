@@ -6,3 +6,7 @@ export const SCENE = {
 export const STORAGE = {
   PROGRESS: 'org.remarkablegames.mirror-laser',
 } as const;
+
+export const AUDIO = {
+  MUSIC: 'galactic_odyssey',
+} as const;
