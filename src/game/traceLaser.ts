@@ -7,7 +7,7 @@ import type {
   MirrorOrientation,
   OrientationMap,
   Point,
-} from './types';
+} from '../types';
 
 const DIRECTION_VECTOR: Record<Direction, Cell> = {
   up: { x: 0, y: -1 },

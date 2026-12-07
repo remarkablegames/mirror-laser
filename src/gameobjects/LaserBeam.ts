@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLORS } from '../constants';
-import type { BeamSegment } from '../game/types';
+import type { BeamSegment } from '../types';
 
 export class LaserBeam extends Phaser.GameObjects.Graphics {
   constructor(scene: Phaser.Scene) {

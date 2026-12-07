@@ -8,7 +8,7 @@ import type {
   LevelConfig,
   LevelPiece,
   MirrorOrientation,
-} from '../game/types';
+} from '../types';
 import { LaserBeam } from './LaserBeam';
 import { MirrorPiece } from './MirrorPiece';
 

@@ -5,7 +5,7 @@ import type {
   LevelConfig,
   LevelPiece,
   MirrorOrientation,
-} from './types';
+} from '../types';
 
 /**
  * All levels are authored as ASCII grids (BOARD.ROWS rows x BOARD.COLS columns)

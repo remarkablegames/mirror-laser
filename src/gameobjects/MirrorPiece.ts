@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLORS } from '../constants';
-import type { LevelPiece, MirrorOrientation } from '../game/types';
+import type { LevelPiece, MirrorOrientation } from '../types';
 
 type PieceClickHandler = (piece: LevelPiece) => void;
 
