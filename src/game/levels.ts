@@ -1,330 +1,348 @@
 import { BOARD } from '../constants';
-import type { LevelConfig } from './types';
+import type {
+  Cell,
+  Direction,
+  LevelConfig,
+  LevelPiece,
+  MirrorOrientation,
+} from './types';
 
 /**
- * All levels use the same board dimensions so the grid stays readable.
- * Coordinates are zero-based and start at the top-left.
+ * All levels are authored as ASCII grids (BOARD.ROWS rows x BOARD.COLS columns)
+ * instead of coordinate lists, so each level reads like a playable map.
+ *
+ * | Glyph | Description |
+ * | --- | --- |
+ * | . | empty |
+ * | # | wall |
+ * | T | target |
+ * | > | emitter facing right |
+ * | v | emitter facing down |
+ * | < | emitter facing left |
+ * | ^ | emitter facing up |
+ * | / | rotatable mirror |
+ * | ) | rotatable mirror, orientation `\` |
+ * | S | rotatable splitter, orientation `/` |
+ * | s | rotatable splitter, orientation `\` |
+ * | F | fixed mirror, orientation `/` |
+ * | f | fixed mirror, orientation `\` |
  */
-export const LEVELS: LevelConfig[] = [
+
+type Grid = string[];
+
+interface Level {
+  id: string;
+  name: string;
+  hint: string;
+  grid: Grid;
+}
+
+const LEVEL: Level[] = [
+  // 1
   {
     id: 'first-light',
     name: 'First Light',
     hint: 'Click the mirror to rotate it. Guide the beam into the core.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 6 }, direction: 'right' },
-    targets: [{ x: 7, y: 2 }],
-    walls: [
-      { x: 3, y: 2 },
-      { x: 4, y: 3 },
-      { x: 10, y: 5 },
-    ],
-    pieces: [
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 7, y: 6 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '............',
+      '...#...T....',
+      '....#.......',
+      '............',
+      '..........#.',
+      '.>.....)....',
+      '............',
     ],
   },
+
+  // 2
   {
     id: 'ricochet',
     name: 'Ricochet',
     hint: 'Bend the beam through both mirrors.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 1 }, direction: 'right' },
-    targets: [{ x: 9, y: 5 }],
-    walls: [
-      { x: 6, y: 3 },
-      { x: 8, y: 3 },
-      { x: 2, y: 4 },
-    ],
-    pieces: [
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 4, y: 1 },
-        orientation: '/',
-      },
-      {
-        id: 'm2',
-        kind: 'mirror',
-        cell: { x: 4, y: 5 },
-        orientation: '/',
-      },
+    grid: [
+      '............',
+      '.>../.......',
+      '............',
+      '......#.#...',
+      '..#.........',
+      '..../....T..',
+      '............',
+      '............',
     ],
   },
+
+  // 3
   {
     id: 'anchored',
     name: 'Anchored',
     hint: 'Gold mirrors are fixed. Rotate the cyan one to reach the core.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 2 }, direction: 'right' },
-    targets: [{ x: 3, y: 6 }],
-    walls: [
-      { x: 5, y: 4 },
-      { x: 6, y: 4 },
-    ],
-    pieces: [
-      {
-        id: 'fixed-1',
-        kind: 'mirror',
-        cell: { x: 8, y: 2 },
-        orientation: '\\',
-        fixed: true,
-      },
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 8, y: 6 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '............',
+      '.>......f...',
+      '............',
+      '.....##.....',
+      '............',
+      '...T....)...',
+      '............',
     ],
   },
+
+  // 4
   {
     id: 'split-decision',
     name: 'Split Decision',
     hint: 'Splitters send a copy of the beam out the side.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 4 }, direction: 'right' },
-    targets: [{ x: 5, y: 1 }],
-    walls: [
-      { x: 3, y: 2 },
-      { x: 7, y: 2 },
-      { x: 8, y: 5 },
-    ],
-    pieces: [
-      {
-        id: 'splitter-1',
-        kind: 'splitter',
-        cell: { x: 5, y: 4 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '.....T......',
+      '...#...#....',
+      '............',
+      '.>...s......',
+      '........#...',
+      '............',
+      '............',
     ],
   },
+
+  // 5
   {
     id: 'twin-cores',
     name: 'Twin Cores',
     hint: 'Charge both cores at the same time.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 4 }, direction: 'right' },
-    targets: [
-      { x: 5, y: 1 },
-      { x: 8, y: 4 },
-    ],
-    walls: [
-      { x: 9, y: 2 },
-      { x: 2, y: 2 },
-      { x: 4, y: 6 },
-    ],
-    pieces: [
-      {
-        id: 'splitter-1',
-        kind: 'splitter',
-        cell: { x: 5, y: 4 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '.....T......',
+      '..#......#..',
+      '............',
+      '.>...s..T...',
+      '............',
+      '....#.......',
+      '............',
     ],
   },
+
+  // 6
   {
     id: 'relay',
     name: 'Relay',
     hint: 'Fixed mirrors can help, but they only face one way.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 1 }, direction: 'right' },
-    targets: [{ x: 8, y: 1 }],
-    walls: [
-      { x: 5, y: 3 },
-      { x: 6, y: 3 },
-    ],
-    pieces: [
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 3, y: 1 },
-        orientation: '/',
-      },
-      {
-        id: 'fixed-1',
-        kind: 'mirror',
-        cell: { x: 3, y: 5 },
-        orientation: '\\',
-        fixed: true,
-      },
-      {
-        id: 'm2',
-        kind: 'mirror',
-        cell: { x: 8, y: 5 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '.>./....T...',
+      '............',
+      '.....##.....',
+      '............',
+      '...f....)...',
+      '............',
+      '............',
     ],
   },
+
+  // 7
   {
     id: 'cross-circuit',
     name: 'Cross Circuit',
     hint: 'Chain the splitters to feed both cores.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 4 }, direction: 'right' },
-    targets: [
-      { x: 4, y: 1 },
-      { x: 8, y: 7 },
-    ],
-    walls: [
-      { x: 6, y: 2 },
-      { x: 6, y: 5 },
-      { x: 10, y: 6 },
-    ],
-    pieces: [
-      {
-        id: 'splitter-1',
-        kind: 'splitter',
-        cell: { x: 4, y: 4 },
-        orientation: '\\',
-      },
-      {
-        id: 'splitter-2',
-        kind: 'splitter',
-        cell: { x: 8, y: 4 },
-        orientation: '/',
-      },
+    grid: [
+      '............',
+      '....T.......',
+      '......#.....',
+      '............',
+      '.>..s...S...',
+      '......#.....',
+      '..........#.',
+      '........T...',
     ],
   },
+
+  // 8
   {
     id: 'switchback',
     name: 'Switchback',
     hint: 'Follow the beam as it snakes around the board.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 6 }, direction: 'right' },
-    targets: [{ x: 8, y: 5 }],
-    walls: [
-      { x: 3, y: 4 },
-      { x: 8, y: 1 },
-      { x: 6, y: 7 },
-    ],
-    pieces: [
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 5, y: 6 },
-        orientation: '\\',
-      },
-      {
-        id: 'm2',
-        kind: 'mirror',
-        cell: { x: 5, y: 2 },
-        orientation: '/',
-      },
-      {
-        id: 'fixed-1',
-        kind: 'mirror',
-        cell: { x: 2, y: 2 },
-        orientation: '/',
-        fixed: true,
-      },
-      {
-        id: 'm3',
-        kind: 'mirror',
-        cell: { x: 2, y: 5 },
-        orientation: '/',
-      },
+    grid: [
+      '............',
+      '........#...',
+      '..F../......',
+      '............',
+      '...#........',
+      '../.....T...',
+      '.>...)......',
+      '......#.....',
     ],
   },
+
+  // 9
   {
     id: 'prism-maze',
     name: 'Prism Maze',
     hint: 'Split the beam, then steer both paths home.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 1, y: 4 }, direction: 'right' },
-    targets: [
-      { x: 1, y: 1 },
-      { x: 9, y: 1 },
-    ],
-    walls: [
-      { x: 6, y: 2 },
-      { x: 2, y: 5 },
-      { x: 7, y: 6 },
-    ],
-    pieces: [
-      {
-        id: 'splitter-1',
-        kind: 'splitter',
-        cell: { x: 4, y: 4 },
-        orientation: '\\',
-      },
-      {
-        id: 'fixed-1',
-        kind: 'mirror',
-        cell: { x: 4, y: 1 },
-        orientation: '\\',
-        fixed: true,
-      },
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 9, y: 4 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '.T..f....T..',
+      '......#.....',
+      '............',
+      '.>..s....)..',
+      '..#.........',
+      '.......#....',
+      '............',
     ],
   },
+
+  // 10
   {
     id: 'final-focus',
     name: 'Final Focus',
     hint: 'Every mirror, every splitter, every core.',
-    cols: BOARD.COLS,
-    rows: BOARD.ROWS,
-    emitter: { cell: { x: 0, y: 4 }, direction: 'right' },
-    targets: [
-      { x: 1, y: 1 },
-      { x: 10, y: 1 },
-      { x: 5, y: 6 },
-    ],
-    walls: [
-      { x: 6, y: 2 },
-      { x: 4, y: 5 },
-      { x: 9, y: 6 },
-    ],
-    pieces: [
-      {
-        id: 'splitter-1',
-        kind: 'splitter',
-        cell: { x: 3, y: 4 },
-        orientation: '\\',
-      },
-      {
-        id: 'splitter-2',
-        kind: 'splitter',
-        cell: { x: 7, y: 4 },
-        orientation: '/',
-      },
-      {
-        id: 'fixed-1',
-        kind: 'mirror',
-        cell: { x: 3, y: 1 },
-        orientation: '\\',
-        fixed: true,
-      },
-      {
-        id: 'fixed-2',
-        kind: 'mirror',
-        cell: { x: 7, y: 6 },
-        orientation: '/',
-        fixed: true,
-      },
-      {
-        id: 'm1',
-        kind: 'mirror',
-        cell: { x: 10, y: 4 },
-        orientation: '\\',
-      },
+    grid: [
+      '............',
+      '.T.f......T.',
+      '......#.....',
+      '............',
+      '>..s...S..).',
+      '....#.......',
+      '.....T.F.#..',
+      '............',
     ],
   },
-];
+] as const;
+
+const EXPECTED_ROWS = BOARD.ROWS;
+const EXPECTED_COLS = BOARD.COLS;
+
+function validateGrid(level: Level): void {
+  if (level.grid.length !== EXPECTED_ROWS) {
+    throw new Error(
+      `Level ${level.id}: expected ${String(EXPECTED_ROWS)} rows, got ${String(level.grid.length)}`,
+    );
+  }
+
+  for (let y = 0; y < level.grid.length; y++) {
+    const row = level.grid[y];
+    if (row.length !== EXPECTED_COLS) {
+      throw new Error(
+        `Level ${level.id}: row ${String(y)} expected ${String(EXPECTED_COLS)} columns, got ${String(row.length)}`,
+      );
+    }
+  }
+}
+
+const EMITTER_BY_GLYPH: Record<string, Direction> = {
+  '>': 'right',
+  v: 'down',
+  '<': 'left',
+  '^': 'up',
+};
+
+function parseLevel(level: Level): LevelConfig {
+  validateGrid(level);
+
+  const walls: Cell[] = [];
+  const targets: Cell[] = [];
+  const pieces: LevelPiece[] = [];
+  let emitter: LevelConfig['emitter'] | undefined;
+  let emitterCount = 0;
+
+  const counters = { mirror: 0, splitter: 0, fixed: 0 };
+
+  const addPiece = (
+    kind: LevelPiece['kind'],
+    cell: Cell,
+    orientation: MirrorOrientation,
+    fixed: boolean,
+  ): void => {
+    let id: string;
+    if (kind === 'splitter') {
+      counters.splitter += 1;
+      id = `splitter-${String(counters.splitter)}`;
+    } else if (fixed) {
+      counters.fixed += 1;
+      id = `fixed-${String(counters.fixed)}`;
+    } else {
+      counters.mirror += 1;
+      id = `m${String(counters.mirror)}`;
+    }
+    pieces.push({
+      id,
+      kind,
+      cell,
+      orientation,
+      ...(fixed ? { fixed: true } : {}),
+    });
+  };
+
+  for (let y = 0; y < level.grid.length; y++) {
+    const row = level.grid[y];
+    for (let x = 0; x < row.length; x++) {
+      const ch = row[x];
+      const cell: Cell = { x, y };
+
+      switch (ch) {
+        case '.':
+          break;
+        case '#':
+          walls.push(cell);
+          break;
+        case 'T':
+          targets.push(cell);
+          break;
+        case '>':
+        case 'v':
+        case '<':
+        case '^': {
+          emitterCount += 1;
+          emitter = { cell, direction: EMITTER_BY_GLYPH[ch] };
+          break;
+        }
+        case '/':
+          addPiece('mirror', cell, '/', false);
+          break;
+        case ')':
+          addPiece('mirror', cell, '\\', false);
+          break;
+        case 'S':
+          addPiece('splitter', cell, '/', false);
+          break;
+        case 's':
+          addPiece('splitter', cell, '\\', false);
+          break;
+        case 'F':
+          addPiece('mirror', cell, '/', true);
+          break;
+        case 'f':
+          addPiece('mirror', cell, '\\', true);
+          break;
+        default:
+          throw new Error(
+            `Level ${level.id}: unknown glyph '${ch}' at (${String(x)},${String(y)})`,
+          );
+      }
+    }
+  }
+
+  if (emitterCount !== 1) {
+    throw new Error(
+      `Level ${level.id}: expected exactly one emitter, found ${String(emitterCount)}`,
+    );
+  }
+
+  if (!emitter) {
+    throw new Error('Level ' + level.id + ': internal error: missing emitter');
+  }
+
+  return {
+    id: level.id,
+    name: level.name,
+    hint: level.hint,
+    cols: BOARD.COLS,
+    rows: BOARD.ROWS,
+    emitter: emitter,
+    targets,
+    walls,
+    pieces,
+  };
+}
+
+export const LEVELS: LevelConfig[] = LEVEL.map(parseLevel);
