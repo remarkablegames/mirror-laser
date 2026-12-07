@@ -43,6 +43,10 @@ There are 10 levels. Solving a level unlocks the next route.
 | `Esc`                            | Close level select                            |
 | **Replay**                       | Restart the current level from the win screen |
 
+## Credits
+
+- [Sci-Fi Music](https://alkakrab.itch.io/free-sci-fi-music-2) by alkakrab
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
