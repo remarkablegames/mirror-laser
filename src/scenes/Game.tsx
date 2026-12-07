@@ -37,9 +37,13 @@ export class Game extends Phaser.Scene {
     super(KEY.SCENE.GAME);
   }
 
-  create() {
+  create(data?: { level?: number }) {
     this.progress = loadProgress();
-    this.levelIndex = clampLevelIndex(this.progress.currentLevel);
+    const requestedIndex =
+      data?.level !== undefined ? data.level - 1 : undefined;
+    this.levelIndex = clampLevelIndex(
+      requestedIndex ?? this.progress.currentLevel,
+    );
 
     const startingLevel = LEVELS[this.levelIndex];
     this.best = this.progress.bestMoves[startingLevel.id] ?? null;

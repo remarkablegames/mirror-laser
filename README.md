@@ -115,3 +115,21 @@ Checks the TypeScript types without emitting files.
 Builds the game and compresses the contents into a ZIP archive in the `dist` folder.
 
 Your game can be uploaded to your server, [itch.io](https://itch.io/), etc.
+
+## Testing
+
+### Level
+
+Playtest any level by appending `?level=N` to the URL.
+
+Start level 1:
+
+```
+http://localhost:5173/?level=1
+```
+
+Start level 10:
+
+```
+http://localhost:5173/?level=10
+```
