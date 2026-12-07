@@ -1,14 +1,8 @@
-import { KEY } from '../constants';
-import { LEVELS } from './levels';
+import { KEY, LEVELS } from '../constants';
+import type { Progress } from '../types';
+import { clampLevel } from './level';
 
-export interface Progress {
-  unlockedLevel: number;
-  currentLevel: number;
-  bestMoves: Record<string, number>;
-}
-
-const STORED_VERSION = 1;
-const MAX_LEVEL = LEVELS.length - 1;
+const VERSION = 1;
 
 function createDefaultProgress(): Progress {
   return {
@@ -16,13 +10,6 @@ function createDefaultProgress(): Progress {
     currentLevel: 0,
     bestMoves: {},
   };
-}
-
-function clampLevel(value: unknown, max: number): number {
-  if (typeof value !== 'number' || !Number.isInteger(value)) {
-    return 0;
-  }
-  return Math.min(Math.max(value, 0), max);
 }
 
 function parseBestMoves(value: unknown): Record<string, number> {
@@ -61,13 +48,13 @@ export function loadProgress(): Progress {
     }
 
     const saved = parsed as Record<string, unknown>;
-    if (saved.version !== STORED_VERSION) {
+    if (saved.version !== VERSION) {
       return createDefaultProgress();
     }
 
-    const unlockedLevel = clampLevel(saved.unlockedLevel, MAX_LEVEL);
+    const unlockedLevel = clampLevel(saved.unlockedLevel);
     const currentLevel = Math.min(
-      clampLevel(saved.currentLevel, MAX_LEVEL),
+      clampLevel(saved.currentLevel),
       unlockedLevel,
     );
 
@@ -89,7 +76,7 @@ export function saveProgress(progress: Progress): void {
   try {
     window.localStorage.setItem(
       KEY.STORAGE.PROGRESS,
-      JSON.stringify({ version: STORED_VERSION, ...progress }),
+      JSON.stringify({ version: VERSION, ...progress }),
     );
   } catch {
     // Storage can be unavailable or full. Progress is still kept in memory.

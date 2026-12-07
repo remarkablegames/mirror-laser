@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 
 import { BOARD, COLORS, DEPTH } from '../constants';
-import { traceLaser } from '../game/traceLaser';
 import type {
   Cell,
   Direction,
@@ -9,6 +8,7 @@ import type {
   LevelPiece,
   MirrorOrientation,
 } from '../types';
+import { traceLaser } from '../utils';
 import { LaserBeam } from './LaserBeam';
 import { MirrorPiece } from './MirrorPiece';
 

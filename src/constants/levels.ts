@@ -346,3 +346,6 @@ function parseLevel(level: Level): LevelConfig {
 }
 
 export const LEVELS: LevelConfig[] = LEVEL.map(parseLevel);
+
+export const LEVELS_COUNT = LEVEL.length;
+export const LEVELS_MAX = LEVEL.length - 1;

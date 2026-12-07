@@ -8,10 +8,19 @@ import {
   type LevelSummary,
   type WinState,
 } from '../components';
-import { COLORS, DEPTH, GAME_HEIGHT, GAME_WIDTH, KEY } from '../constants';
-import { LEVELS } from '../game/levels';
-import { loadProgress, type Progress, saveProgress } from '../game/progress';
+import {
+  COLORS,
+  DEPTH,
+  GAME_HEIGHT,
+  GAME_WIDTH,
+  KEY,
+  LEVELS,
+  LEVELS_COUNT,
+  LEVELS_MAX,
+} from '../constants';
 import { type BoardState, PuzzleBoard } from '../gameobjects';
+import type { Progress } from '../types';
+import { loadProgress, saveProgress } from '../utils';
 
 type OverlayKind = 'none' | 'levels' | 'win';
 
@@ -47,7 +56,7 @@ export class Game extends Phaser.Scene {
 
     const initialHud: HudState = {
       levelIndex: this.levelIndex,
-      levelCount: LEVELS.length,
+      levelCount: LEVELS_COUNT,
       levelName: startingLevel.name,
       hint: startingLevel.hint,
       moves: 0,
@@ -186,7 +195,7 @@ export class Game extends Phaser.Scene {
     this.progress.bestMoves[level.id] = this.best ?? moves;
     this.progress.unlockedLevel = Math.max(
       this.progress.unlockedLevel,
-      Math.min(this.levelIndex + 1, LEVELS.length - 1),
+      Math.min(this.levelIndex + 1, LEVELS_MAX),
     );
     saveProgress(this.progress);
 
@@ -196,7 +205,7 @@ export class Game extends Phaser.Scene {
     const win: WinState = {
       moves,
       best: this.best,
-      isFinal: this.levelIndex === LEVELS.length - 1,
+      isFinal: this.levelIndex === LEVELS_MAX,
       isNewBest,
     };
     this.winSnapshot = win;
@@ -215,7 +224,7 @@ export class Game extends Phaser.Scene {
 
     this.ui.setHud({
       levelIndex: this.levelIndex,
-      levelCount: LEVELS.length,
+      levelCount: LEVELS_COUNT,
       levelName: level.name,
       hint: level.hint,
       moves: this.moves,
@@ -283,7 +292,7 @@ export class Game extends Phaser.Scene {
   };
 
   private handleSelectLevel = (levelIndex: number): void => {
-    if (levelIndex < 0 || levelIndex >= LEVELS.length) {
+    if (levelIndex < 0 || levelIndex >= LEVELS_COUNT) {
       return;
     }
 
@@ -300,7 +309,7 @@ export class Game extends Phaser.Scene {
     }
 
     const nextIndex = this.levelIndex + 1;
-    this.loadLevel(nextIndex < LEVELS.length ? nextIndex : 0);
+    this.loadLevel(nextIndex < LEVELS_COUNT ? nextIndex : 0);
   };
 
   private handleReplay = (): void => {
