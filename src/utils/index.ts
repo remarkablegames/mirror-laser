@@ -1,4 +1,5 @@
 export * from './level';
+export * from './number';
 export * from './progress';
 export * from './searchParams';
 export * from './sound';

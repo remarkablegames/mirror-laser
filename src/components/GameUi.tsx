@@ -12,7 +12,7 @@ import {
   TEXT_COLORS,
   UI,
 } from '../constants';
-import { playHoverSound, playSound } from '../utils';
+import { formatNumber, playHoverSound, playSound } from '../utils';
 import { Box } from './Box';
 import { Button } from './Button';
 
@@ -112,10 +112,6 @@ const EMPTY_FAIL: FailState = {
   moves: 0,
   best: null,
 };
-
-function formatNumber(value: number | null): string {
-  return value === null ? '--' : String(value).padStart(2, '0');
-}
 
 function Hud({
   hud,
