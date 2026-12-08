@@ -173,7 +173,7 @@ function Hud({
       <Text
         x={UI.MARGIN + 116}
         y={53}
-        text={`·  ${hud.levelName.toUpperCase()}`}
+        text={hud.levelName.toUpperCase()}
         style={{
           fontFamily: FONT_PRIMARY,
           fontSize: 14,
