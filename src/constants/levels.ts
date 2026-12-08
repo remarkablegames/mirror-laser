@@ -126,6 +126,23 @@ const LEVEL: Level[] = [
 
   // 6
   {
+    id: 'prism-maze',
+    name: 'Prism Maze',
+    hint: 'Split the beam and charge all green cores.',
+    grid: [
+      '......↓.....',
+      '...#........',
+      '.×..........',
+      '×∖.↕..↕...◎.',
+      '............',
+      '............',
+      '◎↕.↕..↕...◎.',
+      '.◎....◎.....',
+    ],
+  },
+
+  // 7
+  {
     id: 'switchback',
     name: 'Switchback',
     hint: 'Snake the beam around to the core.',
@@ -141,7 +158,7 @@ const LEVEL: Level[] = [
     ],
   },
 
-  // 7
+  // 8
   {
     id: 'relay',
     name: 'Relay',
@@ -158,7 +175,7 @@ const LEVEL: Level[] = [
     ],
   },
 
-  // 8
+  // 9
   {
     id: 'cross-circuit',
     name: 'Cross Circuit',
@@ -172,23 +189,6 @@ const LEVEL: Level[] = [
       '..◎..↕...◎..',
       '.◎./...↕.∖..',
       '.....◎....∖.',
-    ],
-  },
-
-  // 9
-  {
-    id: 'prism-maze',
-    name: 'Prism Maze',
-    hint: 'Split the beam, then steer all three paths home.',
-    grid: [
-      '.....↓......',
-      '............',
-      '.×..........',
-      '.∖...↕......',
-      '............',
-      '............',
-      '◎....↕......',
-      '.◎...◎......',
     ],
   },
 
