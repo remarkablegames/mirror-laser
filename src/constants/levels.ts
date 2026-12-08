@@ -60,7 +60,7 @@ const LEVEL: Level[] = [
   {
     id: 'ricochet',
     name: 'Ricochet',
-    hint: 'Bend the beam through both mirrors. Walls stop beams.',
+    hint: 'Bend the beam through both mirrors. Walls block beams.',
     grid: [
       '.........#..',
       '............',
@@ -80,13 +80,13 @@ const LEVEL: Level[] = [
     hint: 'Gold mirrors are fixed.',
     grid: [
       '............',
+      '.∖.......◎..',
       '............',
-      '∖........◎..',
       '............',
       '.→...⧵...#..',
       '............',
       '............',
-      '/....∖.../..',
+      './...∖.../..',
     ],
   },
 
