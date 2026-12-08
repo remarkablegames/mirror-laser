@@ -14,7 +14,8 @@ body {
 }
 
 body {
-  font-family: 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family:
+    'Inter', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
 canvas {

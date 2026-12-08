@@ -48,6 +48,7 @@ There are 10 levels. Solving a level unlocks the next route.
 - [Sci-Fi Music](https://alkakrab.itch.io/free-sci-fi-music-2) by alkakrab
 - [Pixel Combat](https://heltonyan.itch.io/pixelcombat) by Helton Yan & Beto Bezerra
 - [Sound Effects](https://shapeforms.itch.io/shapeforms-audio-free-sfx) by Shapeforms
+- [Inter](https://fonts.google.com/specimen/Inter) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
 
 ## Prerequisites
 
