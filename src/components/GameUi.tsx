@@ -1,12 +1,5 @@
 import type Phaser from 'phaser';
-import {
-  Container,
-  Fragment,
-  Rectangle,
-  Text,
-  useRef,
-  useState,
-} from 'phaser-jsx';
+import { Container, Fragment, Text, useRef, useState } from 'phaser-jsx';
 
 import {
   COLORS,
@@ -20,6 +13,8 @@ import {
   UI,
 } from '../constants';
 import { playHoverSound, playSound } from '../utils';
+import { Box } from './Box';
+import { Button } from './Button';
 
 export interface HudState {
   levelIndex: number;
@@ -69,40 +64,9 @@ export interface GameUiProps {
 type OverlayState =
   { kind: 'none' } | { kind: 'levels' } | { kind: 'win'; win: WinState };
 
-type ButtonTone = 'primary' | 'ghost';
-
-interface UiButtonProps {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  label: string;
-  tone?: ButtonTone;
-  fontSize?: number;
-  onClick: () => void;
-}
-
 interface LevelCardProps extends LevelSummary {
   current: boolean;
   onSelect: (index: number) => void;
-}
-
-interface BoxProps {
-  x?: number;
-  y?: number;
-  width: number;
-  height: number;
-  fillColor: number;
-  fillAlpha?: number;
-  strokeWidth?: number;
-  strokeColor?: number;
-  strokeAlpha?: number;
-  visible?: boolean;
-  input?: { useHandCursor?: boolean };
-  onPointerOver?: () => void;
-  onPointerOut?: () => void;
-  onPointerDown?: () => void;
-  onReady?: (rectangle: Phaser.GameObjects.Rectangle) => void;
 }
 
 interface WinPanelProps {
@@ -128,152 +92,8 @@ const EMPTY_WIN: WinState = {
   isNewBest: false,
 };
 
-const BUTTON_COLORS: Record<
-  ButtonTone,
-  {
-    fill: number;
-    hoverFill: number;
-    stroke: number;
-    hoverStroke: number;
-    text: string;
-  }
-> = {
-  primary: {
-    fill: 0x0e2a3b,
-    hoverFill: 0x15415a,
-    stroke: COLORS.MIRROR,
-    hoverStroke: COLORS.MIRROR_CORE,
-    text: TEXT_COLORS.PRIMARY,
-  },
-  ghost: {
-    fill: 0x0a1826,
-    hoverFill: 0x112a40,
-    stroke: COLORS.CARD_EDGE,
-    hoverStroke: COLORS.MIRROR,
-    text: TEXT_COLORS.MUTED,
-  },
-};
-
 function formatNumber(value: number | null): string {
   return value === null ? '--' : String(value).padStart(2, '0');
-}
-
-function Box({
-  x = 0,
-  y = 0,
-  width,
-  height,
-  fillColor,
-  fillAlpha = 1,
-  strokeWidth,
-  strokeColor,
-  strokeAlpha = 1,
-  visible,
-  input,
-  onPointerOver,
-  onPointerOut,
-  onPointerDown,
-  onReady,
-}: BoxProps) {
-  return (
-    <Rectangle
-      x={x}
-      y={y}
-      fillColor={fillColor}
-      fillAlpha={fillAlpha}
-      visible={visible ?? true}
-      input={input}
-      onPointerOver={onPointerOver}
-      onPointerOut={onPointerOut}
-      onPointerDown={onPointerDown}
-      ref={(rectangle) => {
-        // setSize() is called because phaser-jsx assigns `width`/`height`
-        // as plain properties during prop patching, which doesn't affect
-        // the rendered size. setSize() additionally updates the geometry,
-        // path data, display origin, and input hit area.
-        rectangle.setSize(width, height);
-
-        if (strokeWidth !== undefined && strokeColor !== undefined) {
-          rectangle.setStrokeStyle(strokeWidth, strokeColor, strokeAlpha);
-        }
-
-        onReady?.(rectangle);
-      }}
-    />
-  );
-}
-
-function UiButton({
-  x,
-  y,
-  width,
-  height,
-  label,
-  tone = 'ghost',
-  fontSize = 11,
-  onClick,
-}: UiButtonProps) {
-  const palette = BUTTON_COLORS[tone];
-  const box = useRef<Phaser.GameObjects.Rectangle | null>(null);
-  const hovered = useRef(false);
-
-  const paint = (fill: number, stroke: number): void => {
-    const rectangle = box.current;
-    if (!rectangle) {
-      return;
-    }
-    rectangle.setFillStyle(fill, 1);
-    rectangle.setStrokeStyle(1.2, stroke, 1);
-  };
-
-  return (
-    <Container x={x} y={y}>
-      <Box
-        width={width}
-        height={height}
-        fillColor={palette.fill}
-        input={{ useHandCursor: true }}
-        onReady={(rectangle) => {
-          box.current = rectangle;
-          paint(
-            hovered.current ? palette.hoverFill : palette.fill,
-            hovered.current ? palette.hoverStroke : palette.stroke,
-          );
-        }}
-        onPointerOver={() => {
-          hovered.current = true;
-          paint(palette.hoverFill, palette.hoverStroke);
-          if (box.current) {
-            playHoverSound(box.current.scene, KEY.AUDIO.BUTTON_HOVER);
-          }
-        }}
-        onPointerOut={() => {
-          hovered.current = false;
-          paint(palette.fill, palette.stroke);
-        }}
-        onPointerDown={() => {
-          if (box.current) {
-            playSound(box.current.scene, KEY.AUDIO.BUTTON_CLICK);
-          }
-          onClick();
-        }}
-      />
-
-      <Text
-        x={0}
-        y={0}
-        originX={0.5}
-        originY={0.5}
-        text={label}
-        style={{
-          fontFamily: FONT_SECONDARY,
-          fontSize,
-          fontStyle: 'bold',
-          color: palette.text,
-        }}
-      />
-    </Container>
-  );
 }
 
 function Hud({
@@ -360,7 +180,7 @@ function Hud({
         }}
       />
 
-      <UiButton
+      <Button
         x={GAME_WIDTH - UI.MARGIN - UI.BUTTON_WIDTH / 2}
         y={32}
         width={UI.BUTTON_WIDTH}
@@ -369,7 +189,7 @@ function Hud({
         onClick={onReset}
       />
 
-      <UiButton
+      <Button
         x={GAME_WIDTH - UI.MARGIN - UI.BUTTON_WIDTH * 1.5 - 10}
         y={32}
         width={UI.BUTTON_WIDTH}
@@ -650,7 +470,7 @@ function LevelsPanel({
         }}
       />
 
-      <UiButton
+      <Button
         x={278}
         y={-197}
         width={76}
@@ -834,7 +654,7 @@ function WinPanel({
         }}
       />
 
-      <UiButton
+      <Button
         x={-172}
         y={117}
         width={152}
@@ -845,7 +665,7 @@ function WinPanel({
         onClick={onNext}
       />
 
-      <UiButton
+      <Button
         x={0}
         y={117}
         width={152}
@@ -854,7 +674,7 @@ function WinPanel({
         onClick={onReplay}
       />
 
-      <UiButton
+      <Button
         x={172}
         y={117}
         width={152}
