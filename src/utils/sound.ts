@@ -9,6 +9,12 @@ const HOVER_COOLDOWN_MS = 75;
 let lastHoverAt = -Infinity;
 
 export function playSound(scene: Phaser.Scene, key: AudioKey): void {
+  // Audio is suspended until the first user gesture. Playing now would queue
+  // every sound and fire them all at once when the context unlocks.
+  if (scene.sound.locked) {
+    return;
+  }
+
   scene.sound.play(key);
 }
 

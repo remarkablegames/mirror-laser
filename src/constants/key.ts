@@ -11,6 +11,7 @@ export const AUDIO = {
 
 export const SCENE = {
   BOOT: 'Boot',
+  TITLE: 'Title',
   GAME: 'Game',
 } as const;
 

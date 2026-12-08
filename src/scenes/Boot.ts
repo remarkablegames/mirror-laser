@@ -51,7 +51,14 @@ export class Boot extends Phaser.Scene {
     } catch {
       // Keep the fallback font stack and synthetic bold if loading fails.
     }
-    this.scene.start(KEY.SCENE.GAME, { level: parseLevelFromUrl() });
+
+    const level = parseLevelFromUrl();
+    if (!level) {
+      this.scene.start(KEY.SCENE.TITLE);
+      return;
+    }
+
+    this.scene.start(KEY.SCENE.GAME, { level });
   }
 
   private async loadFonts() {
