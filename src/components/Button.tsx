@@ -8,11 +8,11 @@ import { Box } from './Box';
 type ButtonTone = 'primary' | 'ghost';
 
 interface ButtonProps {
+  children: string;
   x: number;
   y: number;
   width: number;
   height: number;
-  label: string;
   tone?: ButtonTone;
   fontSize?: number;
   onClick: () => void;
@@ -45,11 +45,11 @@ const BUTTON_COLORS: Record<
 };
 
 export function Button({
+  children,
   x,
   y,
   width,
   height,
-  label,
   tone = 'ghost',
   fontSize = 11,
   onClick,
@@ -105,7 +105,7 @@ export function Button({
         y={0}
         originX={0.5}
         originY={0.5}
-        text={label}
+        text={children}
         style={{
           fontFamily: FONT_SECONDARY,
           fontSize,

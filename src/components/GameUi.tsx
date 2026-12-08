@@ -185,18 +185,20 @@ function Hud({
         y={32}
         width={UI.BUTTON_WIDTH}
         height={UI.BUTTON_HEIGHT}
-        label="RESET"
         onClick={onReset}
-      />
+      >
+        RESET
+      </Button>
 
       <Button
         x={GAME_WIDTH - UI.MARGIN - UI.BUTTON_WIDTH * 1.5 - 10}
         y={32}
         width={UI.BUTTON_WIDTH}
         height={UI.BUTTON_HEIGHT}
-        label="LEVELS"
         onClick={onOpenLevels}
-      />
+      >
+        LEVELS
+      </Button>
 
       <Text
         x={UI.MARGIN}
@@ -470,14 +472,9 @@ function LevelsPanel({
         }}
       />
 
-      <Button
-        x={278}
-        y={-197}
-        width={76}
-        height={28}
-        label="CLOSE"
-        onClick={onClose}
-      />
+      <Button x={278} y={-197} width={76} height={28} onClick={onClose}>
+        CLOSE
+      </Button>
 
       {levels.map((level, mapIndex) => {
         const column = mapIndex % 2;
@@ -659,29 +656,20 @@ function WinPanel({
         y={117}
         width={152}
         height={40}
-        label={nextLabel}
         tone="primary"
         fontSize={11}
         onClick={onNext}
-      />
+      >
+        {nextLabel}
+      </Button>
 
-      <Button
-        x={0}
-        y={117}
-        width={152}
-        height={40}
-        label="REPLAY"
-        onClick={onReplay}
-      />
+      <Button x={0} y={117} width={152} height={40} onClick={onReplay}>
+        REPLAY
+      </Button>
 
-      <Button
-        x={172}
-        y={117}
-        width={152}
-        height={40}
-        label="LEVELS"
-        onClick={onOpenLevels}
-      />
+      <Button x={172} y={117} width={152} height={40} onClick={onOpenLevels}>
+        LEVELS
+      </Button>
     </Container>
   );
 }
