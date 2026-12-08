@@ -3,9 +3,6 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './constants';
 import * as scenes from './scenes';
 
-/**
- * https://rexrainbow.github.io/phaser3-rex-notes/docs/site/game/
- */
 new Phaser.Game({
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
