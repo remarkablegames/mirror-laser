@@ -19,7 +19,7 @@ export class Boot extends Phaser.Scene {
     });
 
     this.load.font({
-      key: FONT_FAMILY.MONO,
+      key: FONT_FAMILY.SECONDARY,
       url: 'fonts/IBMPlexMono-Regular.ttf',
       format: 'truetype',
       descriptors: { weight: '400' },
@@ -28,7 +28,7 @@ export class Boot extends Phaser.Scene {
     // Phaser's font loader keys fonts by family, so the bold face is loaded
     // separately and registered under the same family before the game starts.
     const monoBold = new FontFace(
-      FONT_FAMILY.MONO,
+      FONT_FAMILY.SECONDARY,
       `url(fonts/IBMPlexMono-Bold.ttf) format("truetype")`,
       { weight: '700' },
     );

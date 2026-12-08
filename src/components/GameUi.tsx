@@ -11,8 +11,8 @@ import {
 import {
   COLORS,
   DEPTH,
-  FONT_MONO,
   FONT_PRIMARY,
+  FONT_SECONDARY,
   GAME_HEIGHT,
   GAME_WIDTH,
   KEY,
@@ -258,6 +258,7 @@ function UiButton({
           onClick();
         }}
       />
+
       <Text
         x={0}
         y={0}
@@ -265,7 +266,7 @@ function UiButton({
         originY={0.5}
         text={label}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize,
           fontStyle: 'bold',
           color: palette.text,
@@ -300,6 +301,7 @@ function Hud({
         fillColor={COLORS.MIRROR}
         fillAlpha={0.9}
       />
+
       <Text
         x={UI.MARGIN}
         y={17}
@@ -319,16 +321,18 @@ function Hud({
           },
         }}
       />
+
       <Text
         x={UI.MARGIN}
         y={54}
         text={levelText}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 11,
           color: TEXT_COLORS.ACCENT,
         }}
       />
+
       <Text
         x={UI.MARGIN + 116}
         y={53}
@@ -340,6 +344,7 @@ function Hud({
           color: TEXT_COLORS.PRIMARY,
         }}
       />
+
       <Text
         x={GAME_WIDTH - UI.MARGIN}
         y={UI.HEADER_ROW_Y}
@@ -349,11 +354,12 @@ function Hud({
           hud.totalTargets,
         )}    MOVES ${moveText}    BEST ${bestText}`}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 11,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <UiButton
         x={GAME_WIDTH - UI.MARGIN - UI.BUTTON_WIDTH / 2}
         y={32}
@@ -362,6 +368,7 @@ function Hud({
         label="RESET"
         onClick={onReset}
       />
+
       <UiButton
         x={GAME_WIDTH - UI.MARGIN - UI.BUTTON_WIDTH * 1.5 - 10}
         y={32}
@@ -370,6 +377,7 @@ function Hud({
         label="LEVELS"
         onClick={onOpenLevels}
       />
+
       <Text
         x={UI.MARGIN}
         y={UI.FOOTER_Y}
@@ -380,6 +388,7 @@ function Hud({
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={GAME_WIDTH - UI.MARGIN}
         y={UI.FOOTER_Y + 1}
@@ -387,11 +396,12 @@ function Hud({
         originY={0}
         text="R  RESET     L  LEVELS"
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <Box
         x={GAME_WIDTH / 2}
         y={UI.FOOTER_Y - 12}
@@ -433,6 +443,7 @@ function LevelCard({
     if (!rectangle) {
       return;
     }
+
     rectangle.setFillStyle(fillColor, nextFillAlpha);
     rectangle.setStrokeStyle(strokeWidth, strokeColor, strokeAlpha);
   };
@@ -491,6 +502,7 @@ function LevelCard({
             : undefined
         }
       />
+
       <Box
         x={-width / 2 + 5}
         y={0}
@@ -500,6 +512,7 @@ function LevelCard({
         fillAlpha={0.9}
         visible={current}
       />
+
       <Text
         x={-width / 2 + 18}
         y={0}
@@ -507,12 +520,13 @@ function LevelCard({
         originY={0.5}
         text={String(index + 1).padStart(2, '0')}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 20,
           fontStyle: 'bold',
           color: unlocked ? TEXT_COLORS.ACCENT : TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={-width / 2 + 55}
         y={-9}
@@ -526,6 +540,7 @@ function LevelCard({
           color: nameColor,
         }}
       />
+
       <Text
         x={-width / 2 + 55}
         y={11}
@@ -539,12 +554,13 @@ function LevelCard({
             : 'LOCKED'
         }
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 9,
           color:
             unlocked && best !== null ? TEXT_COLORS.SUCCESS : TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={width / 2 - 16}
         y={0}
@@ -553,7 +569,7 @@ function LevelCard({
         text="CURRENT"
         visible={current}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 8,
           fontStyle: 'bold',
           color: TEXT_COLORS.ACCENT,
@@ -581,6 +597,7 @@ function LevelsPanel({
         fillColor={COLORS.BORDER}
         fillAlpha={0.045}
       />
+
       <Box
         width={660}
         height={470}
@@ -589,6 +606,7 @@ function LevelsPanel({
         strokeWidth={1.4}
         strokeColor={COLORS.CARD_EDGE}
       />
+
       <Box
         y={-234}
         width={660}
@@ -596,6 +614,7 @@ function LevelsPanel({
         fillColor={COLORS.MIRROR}
         fillAlpha={0.72}
       />
+
       <Text
         x={-298}
         y={-198}
@@ -617,6 +636,7 @@ function LevelsPanel({
           },
         }}
       />
+
       <Text
         x={-298}
         y={-174}
@@ -624,11 +644,12 @@ function LevelsPanel({
         originY={0.5}
         text="CHOOSE A ROUTE"
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <UiButton
         x={278}
         y={-197}
@@ -637,6 +658,7 @@ function LevelsPanel({
         label="CLOSE"
         onClick={onClose}
       />
+
       {levels.map((level, mapIndex) => {
         const column = mapIndex % 2;
         const row = Math.floor(mapIndex / 2);
@@ -655,6 +677,7 @@ function LevelsPanel({
           </Container>
         );
       })}
+
       <Text
         x={0}
         y={212}
@@ -662,7 +685,7 @@ function LevelsPanel({
         originY={0.5}
         text="SOLVE LEVELS TO UNLOCK MORE ROUTES"
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
@@ -689,6 +712,7 @@ function WinPanel({
         fillColor={COLORS.TARGET}
         fillAlpha={0.035}
       />
+
       <Box
         width={560}
         height={360}
@@ -698,6 +722,7 @@ function WinPanel({
         strokeColor={COLORS.TARGET}
         strokeAlpha={0.55}
       />
+
       <Box
         y={-179}
         width={560}
@@ -705,6 +730,7 @@ function WinPanel({
         fillColor={COLORS.TARGET}
         fillAlpha={0.75}
       />
+
       <Text
         x={0}
         y={-134}
@@ -726,6 +752,7 @@ function WinPanel({
           },
         }}
       />
+
       <Text
         x={0}
         y={-101}
@@ -733,11 +760,12 @@ function WinPanel({
         originY={0.5}
         text={win.isFinal ? 'ALL CORES CHARGED' : 'BEAM LOCKED · CORE CHARGED'}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 10,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={-92}
         y={-36}
@@ -751,6 +779,7 @@ function WinPanel({
           color: TEXT_COLORS.PRIMARY,
         }}
       />
+
       <Text
         x={-92}
         y={3}
@@ -758,11 +787,12 @@ function WinPanel({
         originY={0.5}
         text="MOVES"
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={92}
         y={-36}
@@ -776,6 +806,7 @@ function WinPanel({
           color: TEXT_COLORS.PRIMARY,
         }}
       />
+
       <Text
         x={92}
         y={3}
@@ -783,11 +814,12 @@ function WinPanel({
         originY={0.5}
         text="BEST"
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 9,
           color: TEXT_COLORS.MUTED,
         }}
       />
+
       <Text
         x={0}
         y={39}
@@ -795,12 +827,13 @@ function WinPanel({
         originY={0.5}
         text={win.isNewBest ? 'NEW BEST ROUTE' : 'ROUTE COMPLETE'}
         style={{
-          fontFamily: FONT_MONO,
+          fontFamily: FONT_SECONDARY,
           fontSize: 10,
           fontStyle: 'bold',
           color: win.isNewBest ? TEXT_COLORS.GOLD : TEXT_COLORS.SUCCESS,
         }}
       />
+
       <UiButton
         x={-172}
         y={117}
@@ -811,6 +844,7 @@ function WinPanel({
         fontSize={11}
         onClick={onNext}
       />
+
       <UiButton
         x={0}
         y={117}
@@ -819,6 +853,7 @@ function WinPanel({
         label="REPLAY"
         onClick={onReplay}
       />
+
       <UiButton
         x={172}
         y={117}
@@ -865,6 +900,7 @@ export function GameUi({
   return (
     <Fragment>
       <Hud hud={hud} onReset={onReset} onOpenLevels={onOpenLevels} />
+
       <Container depth={DEPTH.OVERLAY} visible={overlay.kind !== 'none'}>
         <Box
           x={GAME_WIDTH / 2}
@@ -875,6 +911,7 @@ export function GameUi({
           fillAlpha={0.82}
           onPointerDown={() => undefined}
         />
+
         <Container x={GAME_WIDTH / 2} y={GAME_HEIGHT / 2}>
           <LevelsPanel
             levels={levels}
@@ -883,6 +920,7 @@ export function GameUi({
             onClose={onCloseOverlay}
             onSelect={onSelectLevel}
           />
+
           <WinPanel
             win={win}
             visible={overlay.kind === 'win'}

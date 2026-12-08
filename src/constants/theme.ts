@@ -1,11 +1,11 @@
 export const FONT_FAMILY = {
   PRIMARY: 'Inter',
-  MONO: 'IBM Plex Mono',
+  SECONDARY: 'IBM Plex Mono',
 } as const;
 
 export const FONT_PRIMARY = `"${FONT_FAMILY.PRIMARY}", "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif`;
 
-export const FONT_MONO = `"${FONT_FAMILY.MONO}", "Courier New", Courier, monospace`;
+export const FONT_SECONDARY = `"${FONT_FAMILY.SECONDARY}", "Courier New", Courier, monospace`;
 
 export const COLORS = {
   BACKGROUND: 0x04070f,
