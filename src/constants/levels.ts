@@ -15,18 +15,18 @@ import type {
  * | --- | --- |
  * | . | empty |
  * | # | wall |
- * | T | target |
- * | X | hazard |
- * | > | emitter facing right |
- * | v | emitter facing down |
- * | < | emitter facing left |
- * | ^ | emitter facing up |
+ * | ◎ | target |
+ * | × | hazard |
+ * | → | emitter facing right |
+ * | ↓ | emitter facing down |
+ * | ← | emitter facing left |
+ * | ↑ | emitter facing up |
  * | / | rotatable mirror |
- * | ) | rotatable mirror, orientation `\` |
- * | S | rotatable splitter, orientation `/` |
- * | s | rotatable splitter, orientation `\` |
- * | F | fixed mirror, orientation `/` |
- * | f | fixed mirror, orientation `\` |
+ * | ∖ | rotatable mirror |
+ * | ↔ | rotatable splitter (orientation `/`) |
+ * | ↕ | rotatable splitter (orientation `\`) |
+ * | ⫽ | fixed mirror |
+ * | ⧵ | fixed mirror |
  */
 
 type Grid = string[];
@@ -47,11 +47,11 @@ const LEVEL: Level[] = [
     grid: [
       '............',
       '............',
-      '...#...T....',
+      '...#...◎....',
       '....#.......',
       '............',
       '..........#.',
-      '.>.....)....',
+      '.→.....∖....',
       '............',
     ],
   },
@@ -64,11 +64,11 @@ const LEVEL: Level[] = [
     grid: [
       '............',
       '............',
-      '.T..../.....',
+      '.◎..../.....',
       '............',
       '............',
       '............',
-      '.>....).....',
+      '.→....∖.....',
       '............',
     ],
   },
@@ -81,12 +81,12 @@ const LEVEL: Level[] = [
     grid: [
       '............',
       '............',
-      ')........T..',
+      '∖........◎..',
       '............',
-      '.>...f...#..',
+      '.→...⧵...#..',
       '............',
       '............',
-      '/....).../..',
+      '/....∖.../..',
     ],
   },
 
@@ -96,12 +96,12 @@ const LEVEL: Level[] = [
     name: 'Split Decision',
     hint: 'Split the beam and avoid the red hazard.',
     grid: [
-      '.....v......',
-      '..T.........',
+      '.....↓......',
+      '..◎.........',
       '............',
       '............',
-      '../..s......',
-      '..X.........',
+      '../..↕......',
+      '..×.........',
       '.....#......',
       '............',
     ],
@@ -113,13 +113,13 @@ const LEVEL: Level[] = [
     name: 'Twin Cores',
     hint: 'Charge both cores.',
     grid: [
-      '.....v......',
-      '..T.........',
+      '.....↓......',
+      '..◎.........',
       '............',
       '............',
-      '../..s......',
+      '../..↕......',
       '............',
-      '...../.T....',
+      '...../.◎....',
       '............',
     ],
   },
@@ -131,12 +131,12 @@ const LEVEL: Level[] = [
     hint: 'Chain the mirrors.',
     grid: [
       '............',
-      '.>./.).f....',
+      '.→./.∖.⧵....',
       '............',
       '.../.../....',
       '............',
       '............',
-      '.....T......',
+      '.....◎......',
       '............',
     ],
   },
@@ -147,14 +147,14 @@ const LEVEL: Level[] = [
     name: 'Cross Circuit',
     hint: 'Split twice to charge all three cores.',
     grid: [
-      '.....v......',
-      '.X..........',
-      '.)...s......',
+      '.....↓......',
+      '.×..........',
+      '.∖...↕......',
       '............',
       '............',
-      '..T..s......',
-      '.T..........',
-      '.....T......',
+      '..◎..↕......',
+      '.◎..........',
+      '.....◎......',
     ],
   },
 
@@ -166,11 +166,11 @@ const LEVEL: Level[] = [
     grid: [
       '/........../',
       '............',
-      '..F/...#.T..',
+      '..⫽/...#.◎..',
       '............',
-      '/.)....#././',
+      '/.∖....#././',
       '............',
-      '.>.).....#..',
+      '.→.∖.....#..',
       '............',
     ],
   },
@@ -181,14 +181,14 @@ const LEVEL: Level[] = [
     name: 'Prism Maze',
     hint: 'Split the beam, then steer all three paths home.',
     grid: [
-      '.....v......',
+      '.....↓......',
       '............',
-      '.X..........',
-      '.)...s......',
+      '.×..........',
+      '.∖...↕......',
       '............',
       '............',
-      'T....s......',
-      '.T...T......',
+      '◎....↕......',
+      '.◎...◎......',
     ],
   },
 
@@ -198,14 +198,14 @@ const LEVEL: Level[] = [
     name: 'Final Focus',
     hint: 'Every mirror, every splitter, every core.',
     grid: [
-      '......T.....',
-      '.........X..',
-      '......s../..',
+      '......◎.....',
+      '.........×..',
+      '......↕../..',
       '............',
-      '>./.........',
-      '.........T..',
-      '../...s.../.',
-      '..........T.',
+      '→./.........',
+      '.........◎..',
+      '../...↕.../.',
+      '..........◎.',
     ],
   },
 ] as const;
@@ -231,11 +231,11 @@ function validateGrid(level: Level): void {
 }
 
 const EMITTER_BY_GLYPH: Record<string, Direction> = {
-  '>': 'right',
-  v: 'down',
-  '<': 'left',
-  '^': 'up',
-};
+  '→': 'right',
+  '↓': 'down',
+  '←': 'left',
+  '↑': 'up',
+} as const;
 
 function parseLevel(level: Level): LevelConfig {
   validateGrid(level);
@@ -278,50 +278,61 @@ function parseLevel(level: Level): LevelConfig {
   for (let y = 0; y < level.grid.length; y++) {
     const row = level.grid[y];
     for (let x = 0; x < row.length; x++) {
-      const ch = row[x];
+      const character = row[x];
       const cell: Cell = { x, y };
 
-      switch (ch) {
+      switch (character) {
         case '.':
           break;
+
         case '#':
           walls.push(cell);
           break;
-        case 'T':
+
+        case '◎':
           targets.push(cell);
           break;
-        case 'X':
+
+        case '×':
           hazards.push(cell);
           break;
-        case '>':
-        case 'v':
-        case '<':
-        case '^': {
+
+        case '→':
+        case '↓':
+        case '←':
+        case '↑': {
           emitterCount += 1;
-          emitter = { cell, direction: EMITTER_BY_GLYPH[ch] };
+          emitter = { cell, direction: EMITTER_BY_GLYPH[character] };
           break;
         }
+
         case '/':
           addPiece('mirror', cell, '/', false);
           break;
-        case ')':
+
+        case '∖':
           addPiece('mirror', cell, '\\', false);
           break;
-        case 'S':
+
+        case '↔':
           addPiece('splitter', cell, '/', false);
           break;
-        case 's':
+
+        case '↕':
           addPiece('splitter', cell, '\\', false);
           break;
-        case 'F':
+
+        case '⫽':
           addPiece('mirror', cell, '/', true);
           break;
-        case 'f':
+
+        case '⧵':
           addPiece('mirror', cell, '\\', true);
           break;
+
         default:
           throw new Error(
-            `Level ${level.id}: unknown glyph '${ch}' at (${String(x)},${String(y)})`,
+            `Level ${level.id}: unknown glyph '${character}' at (${String(x)},${String(y)})`,
           );
       }
     }
