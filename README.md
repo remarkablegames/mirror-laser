@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo192.png" alt="Mirror Laser">
+  <img src="public/cover.jpeg" width="500" alt="Mirror Laser">
 </p>
 
 # Mirror Laser
