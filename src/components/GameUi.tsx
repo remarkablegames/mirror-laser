@@ -478,13 +478,13 @@ function LevelsPanel({
 
       <Text
         x={-298}
-        y={-174}
+        y={-170}
         originX={0}
         originY={0.5}
         text="CHOOSE A ROUTE"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 12,
+          fontSize: 14,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -514,13 +514,13 @@ function LevelsPanel({
 
       <Text
         x={0}
-        y={212}
+        y={204}
         originX={0.5}
         originY={0.5}
         text="SOLVE LEVELS TO UNLOCK MORE ROUTES"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 12,
+          fontSize: 14,
           color: TEXT_COLORS.MUTED,
         }}
       />
