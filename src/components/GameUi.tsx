@@ -427,6 +427,8 @@ function LevelsPanel({
 }: LevelsPanelProps) {
   const columns = [-150, 150];
   const rows = [-120, -54, 12, 78, 144];
+  const allUnlocked =
+    levels.length > 0 && levels.every((level) => level.unlocked);
 
   return (
     <Container visible={visible}>
@@ -517,11 +519,15 @@ function LevelsPanel({
         y={204}
         originX={0.5}
         originY={0.5}
-        text="SOLVE LEVELS TO UNLOCK MORE ROUTES"
+        text={
+          allUnlocked
+            ? 'ALL ROUTES UNLOCKED'
+            : 'SOLVE LEVELS TO UNLOCK MORE ROUTES'
+        }
         style={{
           fontFamily: FONT_SECONDARY,
           fontSize: 14,
-          color: TEXT_COLORS.MUTED,
+          color: allUnlocked ? TEXT_COLORS.SUCCESS : TEXT_COLORS.MUTED,
         }}
       />
     </Container>
