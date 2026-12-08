@@ -126,6 +126,23 @@ const LEVEL: Level[] = [
 
   // 6
   {
+    id: 'switchback',
+    name: 'Switchback',
+    hint: 'Snake the beam around to the core.',
+    grid: [
+      '/........../',
+      '............',
+      '..⫽/...#.◎..',
+      '............',
+      '/.∖....#././',
+      '............',
+      '.→.∖.....#.×',
+      '∖........../',
+    ],
+  },
+
+  // 7
+  {
     id: 'relay',
     name: 'Relay',
     hint: 'Chain the mirrors.',
@@ -141,7 +158,7 @@ const LEVEL: Level[] = [
     ],
   },
 
-  // 7
+  // 8
   {
     id: 'cross-circuit',
     name: 'Cross Circuit',
@@ -155,23 +172,6 @@ const LEVEL: Level[] = [
       '..◎..↕...◎..',
       '.◎./...↕.∖..',
       '.....◎....∖.',
-    ],
-  },
-
-  // 8
-  {
-    id: 'switchback',
-    name: 'Switchback',
-    hint: 'Snake the beam around to the core.',
-    grid: [
-      '/........../',
-      '............',
-      '..⫽/...#.◎..',
-      '............',
-      '/.∖....#././',
-      '............',
-      '.→.∖.....#..',
-      '............',
     ],
   },
 
