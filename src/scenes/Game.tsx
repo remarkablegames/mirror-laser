@@ -245,9 +245,12 @@ export class Game extends Phaser.Scene {
   }
 
   private handleReset = (): void => {
+    playSound(this, KEY.AUDIO.BUTTON_HOVER);
+
     if (this.overlay !== 'none' || this.solved) {
       return;
     }
+
     this.board?.reset();
   };
 
@@ -329,20 +332,27 @@ export class Game extends Phaser.Scene {
   };
 
   private handleLevelsKey = (): void => {
+    playSound(this, KEY.AUDIO.BUTTON_HOVER);
+
     if (this.overlay === 'levels') {
       this.handleCloseOverlay();
       return;
     }
+
     this.handleOpenLevels();
   };
 
   private handleNextKey = (): void => {
+    playSound(this, KEY.AUDIO.BUTTON_HOVER);
     this.handleNext();
   };
 
   private handleEscape = (): void => {
-    if (this.overlay === 'levels') {
-      this.handleCloseOverlay();
+    if (this.overlay !== 'levels') {
+      return;
     }
+
+    playSound(this, KEY.AUDIO.BUTTON_HOVER);
+    this.handleCloseOverlay();
   };
 }
