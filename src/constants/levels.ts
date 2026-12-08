@@ -1,4 +1,3 @@
-import { BOARD } from '../constants';
 import type {
   Cell,
   Direction,
@@ -6,6 +5,8 @@ import type {
   LevelPiece,
   MirrorOrientation,
 } from '../types';
+import { BOARD } from './game';
+import { HAS_TOUCHSCREEN } from './screen';
 
 /**
  * All levels are authored as ASCII grids (BOARD.ROWS rows x BOARD.COLS columns)
@@ -43,7 +44,7 @@ const LEVEL: Level[] = [
   {
     id: 'first-light',
     name: 'First Light',
-    hint: 'Click the mirror to rotate it. Guide the beam to the green core.',
+    hint: `${HAS_TOUCHSCREEN ? 'Tap' : 'Click'} the mirror to rotate it. Guide the beam to the green core.`,
     grid: [
       '............',
       '............',

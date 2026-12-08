@@ -7,6 +7,7 @@ import {
   FONT_SECONDARY,
   GAME_HEIGHT,
   GAME_WIDTH,
+  HAS_TOUCHSCREEN,
   TEXT_COLORS,
   UI,
 } from '../constants';
@@ -172,9 +173,11 @@ export function TitleUi({
         y={UI.FOOTER_Y}
         originX={0.5}
         originY={0}
-        text={['CLICK / TAP TO ROTATE', 'R  RESET', 'L  LEVELS'].join(
-          '     ·     ',
-        )}
+        text={[
+          `${HAS_TOUCHSCREEN ? 'TAP' : 'CLICK'} TO ROTATE`,
+          'R  RESET',
+          'L  LEVELS',
+        ].join('     ·     ')}
         style={{
           fontFamily: FONT_SECONDARY,
           fontSize: 14,
