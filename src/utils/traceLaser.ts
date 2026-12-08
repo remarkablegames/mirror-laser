@@ -91,16 +91,15 @@ export function traceLaser(
 ): BeamTrace {
   const segments: BeamSegment[] = [];
   const litTargets = new Set<string>();
+  const hitHazards = new Set<string>();
   const litPieces = new Set<string>();
   const processed = new Set<string>();
   const targets = new Set(level.targets.map(cellKey));
+  const hazards = new Set(level.hazards.map(cellKey));
   const blocked = new Set(level.walls.map(cellKey));
   const pieces = new Map(
     level.pieces.map((piece) => [cellKey(piece.cell), piece]),
   );
-
-  // Lasers cannot pass back through their emitter.
-  blocked.add(cellKey(level.emitter.cell));
 
   const emitterCenter = cellCenter(level.emitter.cell);
   const emitterEdge = edgePoint(level.emitter.cell, level.emitter.direction);
@@ -141,6 +140,11 @@ export function traceLaser(
       continue;
     }
 
+    if (hazards.has(cellKey(ray.cell))) {
+      hitHazards.add(cellKey(ray.cell));
+      continue;
+    }
+
     const directions = piece
       ? piece.kind === 'splitter'
         ? [
@@ -173,5 +177,5 @@ export function traceLaser(
     }
   }
 
-  return { segments, litTargets, litPieces };
+  return { segments, litTargets, hitHazards, litPieces };
 }

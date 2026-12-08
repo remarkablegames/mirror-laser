@@ -36,6 +36,8 @@ export const COLORS = {
   CARD_EDGE: 0x2b5c79,
   OVERLAY: 0x010307,
   DANGER: 0xff7a8a,
+  DANGER_DIM: 0x8c3a46,
+  DANGER_CORE: 0xffe3e7,
 } as const;
 
 export const TEXT_COLORS = {
@@ -45,5 +47,6 @@ export const TEXT_COLORS = {
   SPLITTER: '#e38cff',
   GOLD: '#ffc857',
   SUCCESS: '#72ffc2',
+  DANGER: '#ff7a8a',
   WHITE: '#ffffff',
 } as const;

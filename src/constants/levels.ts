@@ -16,6 +16,7 @@ import type {
  * | . | empty |
  * | # | wall |
  * | T | target |
+ * | X | hazard |
  * | > | emitter facing right |
  * | v | emitter facing down |
  * | < | emitter facing left |
@@ -42,7 +43,7 @@ const LEVEL: Level[] = [
   {
     id: 'first-light',
     name: 'First Light',
-    hint: 'Click the mirror to rotate it. Guide the beam into the core.',
+    hint: 'Click the mirror to rotate it. Guide the beam to the green core.',
     grid: [
       '............',
       '............',
@@ -93,14 +94,14 @@ const LEVEL: Level[] = [
   {
     id: 'split-decision',
     name: 'Split Decision',
-    hint: 'Split the beam.',
+    hint: 'Split the beam and avoid the red hazard.',
     grid: [
       '.....v......',
       '..T.........',
       '............',
       '............',
       '../..s......',
-      '............',
+      '..X.........',
       '.....#......',
       '............',
     ],
@@ -147,7 +148,7 @@ const LEVEL: Level[] = [
     hint: 'Split twice to charge all three cores.',
     grid: [
       '.....v......',
-      '............',
+      '.X..........',
       '.)...s......',
       '............',
       '............',
@@ -182,7 +183,7 @@ const LEVEL: Level[] = [
     grid: [
       '.....v......',
       '............',
-      '............',
+      '.X..........',
       '.)...s......',
       '............',
       '............',
@@ -198,7 +199,7 @@ const LEVEL: Level[] = [
     hint: 'Every mirror, every splitter, every core.',
     grid: [
       '......T.....',
-      '............',
+      '.........X..',
       '......s../..',
       '............',
       '>./.........',
@@ -241,6 +242,7 @@ function parseLevel(level: Level): LevelConfig {
 
   const walls: Cell[] = [];
   const targets: Cell[] = [];
+  const hazards: Cell[] = [];
   const pieces: LevelPiece[] = [];
   let emitter: LevelConfig['emitter'] | undefined;
   let emitterCount = 0;
@@ -287,6 +289,9 @@ function parseLevel(level: Level): LevelConfig {
           break;
         case 'T':
           targets.push(cell);
+          break;
+        case 'X':
+          hazards.push(cell);
           break;
         case '>':
         case 'v':
@@ -340,6 +345,7 @@ function parseLevel(level: Level): LevelConfig {
     rows: BOARD.ROWS,
     emitter: emitter,
     targets,
+    hazards,
     walls,
     pieces,
   };

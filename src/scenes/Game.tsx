@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { render } from 'phaser-jsx';
 
 import {
+  type FailState,
   GameUi,
   type GameUiApi,
   type HudState,
@@ -22,7 +23,7 @@ import { type BoardState, PuzzleBoard } from '../gameobjects';
 import type { Progress } from '../types';
 import { loadProgress, playSound, saveProgress } from '../utils';
 
-type OverlayKind = 'none' | 'levels' | 'win';
+type OverlayKind = 'none' | 'levels' | 'win' | 'fail';
 
 export class Game extends Phaser.Scene {
   private progress!: Progress;
@@ -34,9 +35,11 @@ export class Game extends Phaser.Scene {
   private hitTargets = 0;
   private totalTargets = 1;
   private solved = false;
+  private failed = false;
   private overlay: OverlayKind = 'none';
   private winSnapshot: WinState | null = null;
   private winTimer: Phaser.Time.TimerEvent | null = null;
+  private failTimer: Phaser.Time.TimerEvent | null = null;
 
   constructor() {
     super(KEY.SCENE.GAME);
@@ -146,6 +149,8 @@ export class Game extends Phaser.Scene {
 
     this.winTimer?.remove(false);
     this.winTimer = null;
+    this.failTimer?.remove(false);
+    this.failTimer = null;
     this.board?.destroy(true);
     this.board = null;
 
@@ -155,6 +160,7 @@ export class Game extends Phaser.Scene {
     this.hitTargets = 0;
     this.totalTargets = level.targets.length;
     this.solved = false;
+    this.failed = false;
     this.overlay = 'none';
     this.winSnapshot = null;
 
@@ -167,6 +173,7 @@ export class Game extends Phaser.Scene {
     this.board = new PuzzleBoard(this, level, {
       onStateChange: this.handleBoardState,
       onSolved: this.handleSolved,
+      onFailed: this.handleFailed,
     });
   }
 
@@ -178,7 +185,7 @@ export class Game extends Phaser.Scene {
   };
 
   private handleSolved = (moves: number): void => {
-    if (this.solved) {
+    if (this.solved || this.failed) {
       return;
     }
 
@@ -220,6 +227,27 @@ export class Game extends Phaser.Scene {
     });
   };
 
+  private handleFailed = (moves: number): void => {
+    if (this.solved || this.failed) {
+      return;
+    }
+
+    this.failed = true;
+    this.overlay = 'fail';
+    playSound(this, KEY.AUDIO.ERROR);
+    this.cameras.main.shake(250, 0.006);
+
+    const fail: FailState = { moves, best: this.best };
+
+    this.failTimer?.remove(false);
+    this.failTimer = this.time.delayedCall(520, () => {
+      this.failTimer = null;
+      if (this.failed && this.overlay === 'fail') {
+        this.ui.showFail(fail);
+      }
+    });
+  };
+
   private syncHud(): void {
     const level = LEVELS[this.levelIndex];
 
@@ -247,6 +275,14 @@ export class Game extends Phaser.Scene {
   private handleReset = (): void => {
     playSound(this, KEY.AUDIO.BUTTON_HOVER);
 
+    if (this.overlay === 'fail') {
+      if (this.failTimer) {
+        return;
+      }
+      this.handleReplay();
+      return;
+    }
+
     if (this.overlay !== 'none' || this.solved) {
       return;
     }
@@ -269,6 +305,16 @@ export class Game extends Phaser.Scene {
       return;
     }
 
+    if (this.overlay === 'fail') {
+      if (this.failTimer) {
+        return;
+      }
+      this.overlay = 'levels';
+      this.ui.setLevels(this.buildLevelSummaries());
+      this.ui.showLevels();
+      return;
+    }
+
     if (this.solved) {
       return;
     }
@@ -281,6 +327,12 @@ export class Game extends Phaser.Scene {
 
   private handleCloseOverlay = (): void => {
     if (this.overlay !== 'levels') {
+      return;
+    }
+
+    if (this.failed) {
+      this.overlay = 'fail';
+      this.ui.showFail({ moves: this.moves, best: this.best });
       return;
     }
 
@@ -317,15 +369,18 @@ export class Game extends Phaser.Scene {
   };
 
   private handleReplay = (): void => {
-    if (this.overlay !== 'win') {
+    if (this.overlay !== 'win' && this.overlay !== 'fail') {
       return;
     }
 
     this.overlay = 'none';
     this.solved = false;
+    this.failed = false;
     this.winSnapshot = null;
     this.winTimer?.remove(false);
     this.winTimer = null;
+    this.failTimer?.remove(false);
+    this.failTimer = null;
 
     this.ui.hideOverlay();
     this.board?.reset();

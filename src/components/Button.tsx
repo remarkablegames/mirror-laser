@@ -5,7 +5,7 @@ import { COLORS, FONT_SECONDARY, KEY, TEXT_COLORS } from '../constants';
 import { playHoverSound, playSound } from '../utils';
 import { Box } from './Box';
 
-type ButtonTone = 'primary' | 'ghost';
+type ButtonTone = 'primary' | 'ghost' | 'danger';
 
 interface ButtonProps {
   children: string;
@@ -41,6 +41,13 @@ const BUTTON_COLORS: Record<
     stroke: COLORS.CARD_EDGE,
     hoverStroke: COLORS.MIRROR,
     text: TEXT_COLORS.MUTED,
+  },
+  danger: {
+    fill: 0x3a1218,
+    hoverFill: 0x5c1b24,
+    stroke: COLORS.DANGER,
+    hoverStroke: COLORS.DANGER_CORE,
+    text: TEXT_COLORS.DANGER,
   },
 };
 

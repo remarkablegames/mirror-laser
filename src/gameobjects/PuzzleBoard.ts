@@ -21,6 +21,7 @@ export interface BoardState {
 export interface PuzzleBoardOptions {
   onStateChange?: (state: BoardState) => void;
   onSolved?: (moves: number) => void;
+  onFailed?: (moves: number) => void;
 }
 
 const DIRECTION_ANGLE: Record<Direction, number> = {
@@ -38,17 +39,27 @@ function toggleOrientation(orientation: MirrorOrientation): MirrorOrientation {
   return orientation === '/' ? '\\' : '/';
 }
 
-class TargetNode extends Phaser.GameObjects.Container {
+type BeamNodeKind = 'target' | 'hazard';
+
+const BEAM_NODE_PALETTE: Record<BeamNodeKind, { color: number; dim: number }> =
+  {
+    target: { color: COLORS.TARGET, dim: COLORS.TARGET_DIM },
+    hazard: { color: COLORS.DANGER, dim: COLORS.DANGER_DIM },
+  };
+
+class BeamNode extends Phaser.GameObjects.Container {
+  private readonly kind: BeamNodeKind;
   private readonly glow: Phaser.GameObjects.Arc;
   private readonly spinRing: Phaser.GameObjects.Graphics;
   private readonly rings: Phaser.GameObjects.Graphics;
   private readonly spinTween: Phaser.Tweens.Tween;
   private pulseTween: Phaser.Tweens.Tween | null = null;
-  private lit = false;
+  private powered = false;
 
-  constructor(scene: Phaser.Scene, x: number, y: number) {
+  constructor(scene: Phaser.Scene, x: number, y: number, kind: BeamNodeKind) {
     super(scene, x, y);
 
+    this.kind = kind;
     this.glow = new Phaser.GameObjects.Arc(
       scene,
       0,
@@ -57,7 +68,7 @@ class TargetNode extends Phaser.GameObjects.Container {
       0,
       360,
       false,
-      COLORS.TARGET,
+      BEAM_NODE_PALETTE[kind].color,
       0,
     );
     this.glow.setBlendMode(Phaser.BlendModes.ADD);
@@ -79,24 +90,24 @@ class TargetNode extends Phaser.GameObjects.Container {
     });
   }
 
-  setLit(lit: boolean): void {
-    if (this.lit === lit) {
+  setPowered(powered: boolean): void {
+    if (this.powered === powered) {
       return;
     }
 
-    this.lit = lit;
+    this.powered = powered;
     this.draw();
     this.scene.tweens.killTweensOf(this.glow);
     this.pulseTween?.remove();
     this.pulseTween = null;
 
-    if (lit) {
+    if (powered) {
       this.glow.setAlpha(0.1).setScale(0.9);
       this.pulseTween = this.scene.tweens.add({
         targets: this.glow,
         alpha: { from: 0.1, to: 0.28 },
         scale: { from: 0.9, to: 1.18 },
-        duration: 850,
+        duration: this.kind === 'hazard' ? 620 : 850,
         yoyo: true,
         repeat: -1,
         ease: 'Sine.easeInOut',
@@ -120,8 +131,9 @@ class TargetNode extends Phaser.GameObjects.Container {
   }
 
   private draw(): void {
-    const color = this.lit ? COLORS.TARGET : COLORS.TARGET_DIM;
-    const opacity = this.lit ? 1 : 0.62;
+    const palette = BEAM_NODE_PALETTE[this.kind];
+    const color = this.powered ? palette.color : palette.dim;
+    const opacity = this.powered ? 1 : 0.62;
 
     this.spinRing.clear();
     this.spinRing.lineStyle(1.5, color, opacity);
@@ -134,14 +146,25 @@ class TargetNode extends Phaser.GameObjects.Container {
     }
 
     this.rings.clear();
-    this.rings.fillStyle(color, this.lit ? 0.13 : 0.045);
+    this.rings.fillStyle(color, this.powered ? 0.13 : 0.045);
     this.rings.fillCircle(0, 0, 18);
     this.rings.lineStyle(1.4, color, opacity);
     this.rings.strokeCircle(0, 0, 16);
     this.rings.lineStyle(1, color, opacity * 0.8);
     this.rings.strokeCircle(0, 0, 9);
-    this.rings.fillStyle(color, opacity);
-    this.rings.fillCircle(0, 0, 4);
+
+    if (this.kind === 'target') {
+      this.rings.fillStyle(color, opacity);
+      this.rings.fillCircle(0, 0, 4);
+    } else {
+      this.rings.lineStyle(
+        2.2,
+        this.powered ? COLORS.DANGER_CORE : color,
+        opacity,
+      );
+      this.rings.lineBetween(-5, -5, 5, 5);
+      this.rings.lineBetween(5, -5, -5, 5);
+    }
 
     this.rings.lineStyle(1.2, color, opacity * 0.7);
     this.rings.lineBetween(0, -29, 0, -25);
@@ -158,10 +181,12 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
   private readonly orientations = new Map<string, MirrorOrientation>();
   private readonly initialOrientations = new Map<string, MirrorOrientation>();
   private readonly pieces = new Map<string, MirrorPiece>();
-  private readonly targets = new Map<string, TargetNode>();
+  private readonly targets = new Map<string, BeamNode>();
+  private readonly hazards = new Map<string, BeamNode>();
   private emitterTween: Phaser.Tweens.Tween | null = null;
   private moves = 0;
   private solved = false;
+  private failed = false;
   private interactiveEnabled = true;
   private hitTargets = 0;
 
@@ -208,6 +233,7 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
   reset(): void {
     this.moves = 0;
     this.solved = false;
+    this.failed = false;
     this.setInteractiveEnabled(true);
 
     for (const piece of this.level.pieces) {
@@ -228,6 +254,11 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     }
     this.targets.clear();
 
+    for (const hazard of this.hazards.values()) {
+      hazard.destroy();
+    }
+    this.hazards.clear();
+
     for (const piece of this.pieces.values()) {
       piece.destroy();
     }
@@ -237,7 +268,7 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
   }
 
   private handlePieceClick = (piece: LevelPiece): void => {
-    if (!this.interactiveEnabled || this.solved) {
+    if (!this.interactiveEnabled || this.solved || this.failed) {
       return;
     }
 
@@ -248,15 +279,17 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     this.pieces.get(piece.id)?.setOrientation(next, true);
     this.moves += 1;
 
-    const solved = this.evaluate();
+    const result = this.evaluate();
     this.options.onStateChange?.(this.getState());
 
-    if (solved) {
+    if (result === 'failed') {
+      this.options.onFailed?.(this.moves);
+    } else if (result === 'solved') {
       this.options.onSolved?.(this.moves);
     }
   };
 
-  private evaluate(): boolean {
+  private evaluate(): 'solved' | 'failed' | null {
     const trace = traceLaser(this.level, this.orientations);
     const cellSize = BOARD.CELL_SIZE;
 
@@ -274,7 +307,11 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     );
 
     for (const [key, target] of this.targets) {
-      target.setLit(trace.litTargets.has(key));
+      target.setPowered(trace.litTargets.has(key));
+    }
+
+    for (const [key, hazard] of this.hazards) {
+      hazard.setPowered(trace.hitHazards.has(key));
     }
 
     for (const piece of this.level.pieces) {
@@ -282,13 +319,19 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     }
 
     this.hitTargets = trace.litTargets.size;
-    this.solved = this.hitTargets === this.level.targets.length;
+    const failed = trace.hitHazards.size > 0;
+    this.solved = !failed && this.hitTargets === this.level.targets.length;
+    this.failed = failed;
 
-    if (this.solved) {
+    if (failed || this.solved) {
       this.setInteractiveEnabled(false);
     }
 
-    return this.solved;
+    if (failed) {
+      return 'failed';
+    }
+
+    return this.solved ? 'solved' : null;
   }
 
   private buildBoard(): void {
@@ -349,7 +392,9 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
 
     this.add(this.createEmitter());
     this.createTargets();
+    this.createHazards();
     this.createPieces();
+    // The beam renders above the emitter so it can pass back through the source.
     this.add(this.beam);
   }
 
@@ -462,12 +507,28 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     const cellSize = BOARD.CELL_SIZE;
 
     for (const target of this.level.targets) {
-      const node = new TargetNode(
+      const node = new BeamNode(
         this.scene,
         target.x * cellSize + cellSize / 2,
         target.y * cellSize + cellSize / 2,
+        'target',
       );
       this.targets.set(cellKey(target), node);
+      this.add(node);
+    }
+  }
+
+  private createHazards(): void {
+    const cellSize = BOARD.CELL_SIZE;
+
+    for (const hazard of this.level.hazards) {
+      const node = new BeamNode(
+        this.scene,
+        hazard.x * cellSize + cellSize / 2,
+        hazard.y * cellSize + cellSize / 2,
+        'hazard',
+      );
+      this.hazards.set(cellKey(hazard), node);
       this.add(node);
     }
   }

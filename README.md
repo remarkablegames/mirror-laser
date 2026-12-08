@@ -21,27 +21,31 @@ Or download for desktop:
 
 ## How to Play
 
-Each board has one emitter and one or more cores. Charge every core at the same time to finish the level.
+The goal is to get every green core charged with a laser.
 
-- **Cyan mirrors** rotate 90° when clicked or tapped.
-- **Purple splitters** let the beam continue straight through and also send a reflected copy out the side.
+- **Blue mirrors** rotate 90° when clicked or tapped.
+- **Purple splitters** split the beam in two (straight and to the side).
 - **Gold mirrors** are fixed and cannot be rotated.
-- **Walls** block the beam. Cores absorb it.
-- The beam can branch, so a single splitter can charge multiple cores at once.
-- Your current level, unlocked levels, and best move counts are saved in `localStorage`.
-
-There are 10 levels. Solving a level unlocks the next route.
+- **Red hazards** end the level on beam contact.
+- **Walls** block the beam.
+- **Green cores** absorb the beam.
 
 ## Controls
 
-| Input                            | Action                                        |
-| -------------------------------- | --------------------------------------------- |
-| Click / tap a mirror or splitter | Rotate it 90°                                 |
-| `R` or **Reset**                 | Reset the current level                       |
-| `L` or **Levels**                | Open or close level select                    |
-| `N` or **Next Level**            | Advance from the win screen                   |
-| `Esc`                            | Close level select                            |
-| **Replay**                       | Restart the current level from the win screen |
+| Input                            | Action                                         |
+| -------------------------------- | ---------------------------------------------- |
+| Click / tap a mirror or splitter | Rotate it 90°                                  |
+| `R`, **Reset**, or **Retry**     | Reset the level or retry after a hazard strike |
+| `L` or **Levels**                | Open or close level select                     |
+| `N` or **Next Level**            | Advance from the win screen                    |
+| `Esc`                            | Close level select                             |
+| **Replay**                       | Restart the current level from the win screen  |
+
+## Features
+
+- 10 handcrafted levels.
+- Ambient background music and sound effects.
+- Progress is saved in the browser.
 
 ## Credits
 

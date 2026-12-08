@@ -41,11 +41,17 @@ export interface WinState {
   isNewBest: boolean;
 }
 
+export interface FailState {
+  moves: number;
+  best: number | null;
+}
+
 export interface GameUiApi {
   setHud: (hud: HudState) => void;
   setLevels: (levels: LevelSummary[]) => void;
   showLevels: () => void;
   showWin: (win: WinState) => void;
+  showFail: (fail: FailState) => void;
   hideOverlay: () => void;
 }
 
@@ -62,7 +68,10 @@ export interface GameUiProps {
 }
 
 type OverlayState =
-  { kind: 'none' } | { kind: 'levels' } | { kind: 'win'; win: WinState };
+  | { kind: 'none' }
+  | { kind: 'levels' }
+  | { kind: 'win'; win: WinState }
+  | { kind: 'fail'; fail: FailState };
 
 interface LevelCardProps extends LevelSummary {
   current: boolean;
@@ -74,6 +83,13 @@ interface WinPanelProps {
   visible: boolean;
   onNext: () => void;
   onReplay: () => void;
+  onOpenLevels: () => void;
+}
+
+interface FailPanelProps {
+  fail: FailState;
+  visible: boolean;
+  onRetry: () => void;
   onOpenLevels: () => void;
 }
 
@@ -90,6 +106,11 @@ const EMPTY_WIN: WinState = {
   best: null,
   isFinal: false,
   isNewBest: false,
+};
+
+const EMPTY_FAIL: FailState = {
+  moves: 0,
+  best: null,
 };
 
 function formatNumber(value: number | null): string {
@@ -674,6 +695,156 @@ function WinPanel({
   );
 }
 
+function FailPanel({ fail, visible, onRetry, onOpenLevels }: FailPanelProps) {
+  return (
+    <Container visible={visible}>
+      <Box
+        width={576}
+        height={340}
+        fillColor={COLORS.DANGER}
+        fillAlpha={0.035}
+      />
+
+      <Box
+        width={560}
+        height={324}
+        fillColor={COLORS.CARD}
+        fillAlpha={1}
+        strokeWidth={1.4}
+        strokeColor={COLORS.DANGER}
+        strokeAlpha={0.55}
+      />
+
+      <Box
+        y={-161}
+        width={560}
+        height={2}
+        fillColor={COLORS.DANGER}
+        fillAlpha={0.75}
+      />
+
+      <Text
+        x={0}
+        y={-116}
+        originX={0.5}
+        originY={0.5}
+        text="ROUTE FAILED"
+        style={{
+          fontFamily: FONT_PRIMARY,
+          fontSize: 30,
+          fontStyle: 'bold',
+          color: TEXT_COLORS.DANGER,
+          shadow: {
+            offsetX: 0,
+            offsetY: 0,
+            color: TEXT_COLORS.DANGER,
+            blur: 12,
+            stroke: true,
+            fill: true,
+          },
+        }}
+      />
+
+      <Text
+        x={0}
+        y={-83}
+        originX={0.5}
+        originY={0.5}
+        text="HAZARD STRIKE · BEAM LOST"
+        style={{
+          fontFamily: FONT_SECONDARY,
+          fontSize: 12,
+          color: TEXT_COLORS.MUTED,
+        }}
+      />
+
+      <Text
+        x={-92}
+        y={-20}
+        originX={0.5}
+        originY={0.5}
+        text={String(fail.moves)}
+        style={{
+          fontFamily: FONT_PRIMARY,
+          fontSize: 44,
+          fontStyle: 'bold',
+          color: TEXT_COLORS.PRIMARY,
+        }}
+      />
+
+      <Text
+        x={-92}
+        y={19}
+        originX={0.5}
+        originY={0.5}
+        text="MOVES"
+        style={{
+          fontFamily: FONT_SECONDARY,
+          fontSize: 12,
+          color: TEXT_COLORS.MUTED,
+        }}
+      />
+
+      <Text
+        x={92}
+        y={-20}
+        originX={0.5}
+        originY={0.5}
+        text={formatNumber(fail.best)}
+        style={{
+          fontFamily: FONT_PRIMARY,
+          fontSize: 44,
+          fontStyle: 'bold',
+          color: TEXT_COLORS.PRIMARY,
+        }}
+      />
+
+      <Text
+        x={92}
+        y={19}
+        originX={0.5}
+        originY={0.5}
+        text="BEST"
+        style={{
+          fontFamily: FONT_SECONDARY,
+          fontSize: 12,
+          color: TEXT_COLORS.MUTED,
+        }}
+      />
+
+      <Text
+        x={0}
+        y={55}
+        originX={0.5}
+        originY={0.5}
+        text="ROUTE ABORTED"
+        style={{
+          fontFamily: FONT_SECONDARY,
+          fontSize: 14,
+          fontStyle: 'bold',
+          color: TEXT_COLORS.DANGER,
+        }}
+      />
+
+      <Button
+        x={-85}
+        y={111}
+        width={152}
+        height={40}
+        tone="danger"
+        fontSize={12}
+        onClick={onRetry}
+      >
+        RETRY
+      </Button>
+
+      <Button x={85} y={111} width={152} height={40} onClick={onOpenLevels}>
+        LEVELS
+      </Button>
+    </Container>
+  );
+}
+
 export function GameUi({
   initialHud,
   initialLevels,
@@ -698,12 +869,16 @@ export function GameUi({
     showWin: (win) => {
       setOverlay({ kind: 'win', win });
     },
+    showFail: (fail) => {
+      setOverlay({ kind: 'fail', fail });
+    },
     hideOverlay: () => {
       setOverlay({ kind: 'none' });
     },
   });
 
   const win = overlay.kind === 'win' ? overlay.win : EMPTY_WIN;
+  const fail = overlay.kind === 'fail' ? overlay.fail : EMPTY_FAIL;
 
   return (
     <Fragment>
@@ -734,6 +909,13 @@ export function GameUi({
             visible={overlay.kind === 'win'}
             onNext={onNext}
             onReplay={onReplay}
+            onOpenLevels={onOpenLevels}
+          />
+
+          <FailPanel
+            fail={fail}
+            visible={overlay.kind === 'fail'}
+            onRetry={onReplay}
             onOpenLevels={onOpenLevels}
           />
         </Container>

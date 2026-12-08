@@ -33,6 +33,7 @@ export interface LevelConfig {
     direction: Direction;
   };
   targets: Cell[];
+  hazards: Cell[];
   walls: Cell[];
   pieces: LevelPiece[];
 }
@@ -45,6 +46,7 @@ export interface BeamSegment {
 export interface BeamTrace {
   segments: BeamSegment[];
   litTargets: Set<string>;
+  hitHazards: Set<string>;
   litPieces: Set<string>;
 }
 
