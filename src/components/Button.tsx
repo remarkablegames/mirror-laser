@@ -51,7 +51,7 @@ export function Button({
   width,
   height,
   tone = 'ghost',
-  fontSize = 11,
+  fontSize = 12,
   onClick,
 }: ButtonProps) {
   const palette = BUTTON_COLORS[tone];

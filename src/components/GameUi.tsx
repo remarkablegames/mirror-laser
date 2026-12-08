@@ -128,7 +128,7 @@ function Hud({
         text="MIRROR LASER"
         style={{
           fontFamily: FONT_PRIMARY,
-          fontSize: 27,
+          fontSize: 28,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
           shadow: {
@@ -148,7 +148,7 @@ function Hud({
         text={levelText}
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 11,
+          fontSize: 12,
           color: TEXT_COLORS.ACCENT,
         }}
       />
@@ -159,7 +159,7 @@ function Hud({
         text={`·  ${hud.levelName.toUpperCase()}`}
         style={{
           fontFamily: FONT_PRIMARY,
-          fontSize: 13,
+          fontSize: 14,
           fontStyle: 'bold',
           color: TEXT_COLORS.PRIMARY,
         }}
@@ -175,7 +175,7 @@ function Hud({
         )}    MOVES ${moveText}    BEST ${bestText}`}
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 11,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -206,7 +206,7 @@ function Hud({
         text={hud.hint}
         style={{
           fontFamily: FONT_PRIMARY,
-          fontSize: 13,
+          fontSize: 14,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -219,7 +219,7 @@ function Hud({
         text="R  RESET     L  LEVELS"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 10,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -357,7 +357,7 @@ function LevelCard({
         text={name.toUpperCase()}
         style={{
           fontFamily: FONT_PRIMARY,
-          fontSize: 13,
+          fontSize: 14,
           fontStyle: 'bold',
           color: nameColor,
         }}
@@ -377,7 +377,7 @@ function LevelCard({
         }
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 9,
+          fontSize: 12,
           color:
             unlocked && best !== null ? TEXT_COLORS.SUCCESS : TEXT_COLORS.MUTED,
         }}
@@ -392,7 +392,7 @@ function LevelCard({
         visible={current}
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 8,
+          fontSize: 12,
           fontStyle: 'bold',
           color: TEXT_COLORS.ACCENT,
         }}
@@ -467,7 +467,7 @@ function LevelsPanel({
         text="CHOOSE A ROUTE"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 10,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -503,7 +503,7 @@ function LevelsPanel({
         text="SOLVE LEVELS TO UNLOCK MORE ROUTES"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 9,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -556,14 +556,14 @@ function WinPanel({
         text={title}
         style={{
           fontFamily: FONT_PRIMARY,
-          fontSize: win.isFinal ? 26 : 31,
+          fontSize: win.isFinal ? 26 : 32,
           fontStyle: 'bold',
           color: TEXT_COLORS.SUCCESS,
           shadow: {
             offsetX: 0,
             offsetY: 0,
             color: TEXT_COLORS.SUCCESS,
-            blur: 10,
+            blur: 12,
             stroke: true,
             fill: true,
           },
@@ -578,7 +578,7 @@ function WinPanel({
         text={win.isFinal ? 'ALL CORES CHARGED' : 'BEAM LOCKED · CORE CHARGED'}
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 10,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -605,7 +605,7 @@ function WinPanel({
         text="MOVES"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 9,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -632,7 +632,7 @@ function WinPanel({
         text="BEST"
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 9,
+          fontSize: 12,
           color: TEXT_COLORS.MUTED,
         }}
       />
@@ -645,7 +645,7 @@ function WinPanel({
         text={win.isNewBest ? 'NEW BEST ROUTE' : 'ROUTE COMPLETE'}
         style={{
           fontFamily: FONT_SECONDARY,
-          fontSize: 10,
+          fontSize: 14,
           fontStyle: 'bold',
           color: win.isNewBest ? TEXT_COLORS.GOLD : TEXT_COLORS.SUCCESS,
         }}
@@ -657,7 +657,7 @@ function WinPanel({
         width={152}
         height={40}
         tone="primary"
-        fontSize={11}
+        fontSize={12}
         onClick={onNext}
       >
         {nextLabel}
