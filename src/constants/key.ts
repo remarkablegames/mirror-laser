@@ -5,6 +5,7 @@ export const AUDIO = {
   MIRROR_HOVER: 'mirror_hover',
   MIRROR_ROTATE: 'mirror_rotate',
   MUSIC: 'galactic_odyssey',
+  TARGET: 'target',
   WIN: 'win',
 } as const;
 

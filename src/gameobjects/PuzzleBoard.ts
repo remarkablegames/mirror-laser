@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-import { BOARD, COLORS, DEPTH } from '../constants';
+import { BOARD, COLORS, DEPTH, KEY } from '../constants';
 import type {
   Cell,
   Direction,
@@ -8,7 +8,7 @@ import type {
   LevelPiece,
   MirrorOrientation,
 } from '../types';
-import { traceLaser } from '../utils';
+import { playSound, traceLaser } from '../utils';
 import { LaserBeam } from './LaserBeam';
 import { MirrorPiece } from './MirrorPiece';
 
@@ -88,6 +88,10 @@ class BeamNode extends Phaser.GameObjects.Container {
       repeat: -1,
       ease: 'Linear',
     });
+  }
+
+  isPowered(): boolean {
+    return this.powered;
   }
 
   setPowered(powered: boolean): void {
@@ -279,7 +283,7 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     this.pieces.get(piece.id)?.setOrientation(next, true);
     this.moves += 1;
 
-    const result = this.evaluate();
+    const result = this.evaluate(true);
     this.options.onStateChange?.(this.getState());
 
     if (result === 'failed') {
@@ -289,7 +293,7 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
     }
   };
 
-  private evaluate(): 'solved' | 'failed' | null {
+  private evaluate(playEffects = false): 'solved' | 'failed' | null {
     const trace = traceLaser(this.level, this.orientations);
     const cellSize = BOARD.CELL_SIZE;
 
@@ -306,8 +310,17 @@ export class PuzzleBoard extends Phaser.GameObjects.Container {
       })),
     );
 
+    let targetLit = false;
     for (const [key, target] of this.targets) {
-      target.setPowered(trace.litTargets.has(key));
+      const lit = trace.litTargets.has(key);
+      if (playEffects && lit && !target.isPowered()) {
+        targetLit = true;
+      }
+      target.setPowered(lit);
+    }
+
+    if (targetLit) {
+      playSound(this.scene, KEY.AUDIO.TARGET);
     }
 
     for (const [key, hazard] of this.hazards) {
