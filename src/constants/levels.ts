@@ -177,6 +177,23 @@ const LEVEL: Level[] = [
 
   // 9
   {
+    id: 'split-focus',
+    name: 'Split Focus',
+    hint: 'Every mirror, every splitter, every core.',
+    grid: [
+      '∖./...◎.....',
+      '.........×⧵.',
+      '....#.↕../..',
+      '............',
+      '→./...↔.....',
+      '.........◎..',
+      '∖./...↕.../.',
+      '..........◎.',
+    ],
+  },
+
+  // 10
+  {
     id: 'cross-circuit',
     name: 'Cross Circuit',
     hint: 'Split to charge all cores.',
@@ -189,23 +206,6 @@ const LEVEL: Level[] = [
       '..◎..↕...◎..',
       '.◎./...↕.∖..',
       '.....◎....∖.',
-    ],
-  },
-
-  // 10
-  {
-    id: 'final-focus',
-    name: 'Final Focus',
-    hint: 'Every mirror, every splitter, every core.',
-    grid: [
-      '......◎.....',
-      '.........×..',
-      '......↕../..',
-      '............',
-      '→./.........',
-      '.........◎..',
-      '../...↕.../.',
-      '..........◎.',
     ],
   },
 ] as const;
