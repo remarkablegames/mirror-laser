@@ -29,8 +29,6 @@ export const COLORS = {
   WALL_EDGE: 0x2c4b66,
   EMITTER: 0xffd166,
   EMITTER_DIM: 0x8c6b27,
-  TEXT: 0xeaf6ff,
-  TEXT_MUTED: 0x809cb2,
   CARD: 0x081321,
   CARD_INNER: 0x0b1a2b,
   CARD_EDGE: 0x2b5c79,

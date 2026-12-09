@@ -11,6 +11,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/mirror-laser)
+- [itch.io](https://remarkablegames.itch.io/mirror-laser)
 - [remarkablegames](https://remarkablegames.org/mirror-laser/)
 
 Or download for desktop:
@@ -18,6 +20,8 @@ Or download for desktop:
 - [Windows](https://github.com/remarkablegames/mirror-laser/releases/latest/download/windows.zip)
 - [macOS](https://github.com/remarkablegames/mirror-laser/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/mirror-laser/releases/latest/download/linux.zip)
+
+Watch the [YouTube video](https://youtu.be/CMKm4zgg_D4).
 
 ## How to Play
 
