@@ -7,7 +7,7 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/mirror-laser)](https://github.com/remarkablegames/mirror-laser/releases)
 [![build](https://github.com/remarkablegames/mirror-laser/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/mirror-laser/actions/workflows/build.yml)
 
-💡 **Mirror Laser** is a grid-based puzzle game where you rotate mirrors and splitters to guide a laser beam into every target on the board.
+💡 **Mirror Laser** is a grid-based puzzle game where you rotate mirrors to guide a beam to its target.
 
 Play in your browser:
 
@@ -21,7 +21,7 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/mirror-laser/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/mirror-laser/releases/latest/download/linux.zip)
 
-Watch the [YouTube video](https://youtu.be/CMKm4zgg_D4).
+Read the [blog post](https://remarkablegames.org/posts/mirror-laser/) or watch the [YouTube video](https://youtu.be/CMKm4zgg_D4).
 
 ## How to Play
 
