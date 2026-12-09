@@ -1,7 +1,7 @@
 {
   "name": "Mirror Laser",
   "short_name": "Mirror Laser",
-  "description": "💡 Mirror Laser is a grid-based puzzle game where you rotate mirrors and splitters to guide a laser beam into every target on the board.",
+  "description": "💡 Mirror Laser is a grid-based puzzle game where you rotate mirrors to guide a beam to its target.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#04070f",
